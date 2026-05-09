@@ -784,7 +784,7 @@
     
     .certificateconatiner2 {
         margin-left: 40px;
-        height: 264px;
+        height: auto;
         gap: 40px;
     }
     
@@ -805,7 +805,7 @@
     .awardsamd {
         flex-direction: row;
         gap: 80px;
-        margin-top: 440px;
+        margin-top: 60px;
     }
     
     .ineter {
@@ -904,17 +904,7 @@
 }
 
 /* 특정 포인트 미세 조정 (기존 유지) */
-@media (max-width: 1150px) {
-    .awardsamd {
-        margin-top: 630px;
-    }
-}
-
 @media (min-width: 1441px) and (max-width: 1670px) {
-    .awardsamd {
-        margin-top: 260px;
-    }
-
     .certificate-text, .certificate-container {
         margin-top: 20px;
     }
@@ -927,9 +917,9 @@
     }
 
     .awardsamd {
-        margin-top: 220px;
+        margin-top: 30px;
     }
-    
+
     .gnu {
         margin-left: 0;
         margin-top: -50px;
@@ -1000,32 +990,19 @@
 }
 
 @media (max-width: 1440px) {
-    .awardsamd {
-        margin-top: 460px;
-    }
-
     .certificate-text, .certificate-container {
         margin-top: 60px;
     }
 
-    .awardsamd {
-        margin-top: 280px;
-    }
-    
     .detail-awards {
         margin-top: -20px;
     }
-    
+
     .wholeint {
         margin-top: -10px;
     }
 }
 
-@media (min-width: 1671px) and (max-width: 1920px) {
-    .awardsamd {
-        margin-top: 220px;
-    }
-}
 
 /* 대형 데스크톱 (1441px ~ 1920px) */
 @media (min-width: 1441px) and (max-width: 1920px) {
@@ -1324,7 +1301,6 @@
     
     .awardsamd {
         gap: 100px;
-        margin-top: 250px;
     }
 
     .ineter {
