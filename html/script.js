@@ -1,0 +1,193 @@
+document.addEventListener("DOMContentLoaded", () => {
+    document.body.style.overflow = '';
+
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.classList.remove('active');
+    });
+
+    setTimeout(() => {
+        updateTransform();
+        setTimeout(() => {
+            const newContent = document.getElementById("new-content");
+            newContent.style.display = "flex";
+            newContent.style.opacity = "0";
+            newContent.style.transition = "opacity 0.5s ease-in";
+            setTimeout(() => {
+                newContent.style.opacity = "1";
+            }, 10);
+        }, 1000);
+    }, 600);
+
+    window.addEventListener("resize", updateTransform);
+
+    const scrollLink = document.querySelector('.scroll-container a');
+    if (scrollLink) {
+        scrollLink.addEventListener('click', function(e) {
+            e.preventDefault();
+        });
+    }
+
+    const upButton = document.querySelector('#fixed-icons a[href="#page-top"]');
+    if (upButton) {
+        upButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    loadContent();
+});
+
+window.addEventListener("resize", function () {
+    let element = document.querySelector(".starter-content.break");
+    if (element) {
+        if (window.innerWidth <= 1080) {
+            element.innerHTML = "경험을 지닌,<br>";
+        } else {
+            element.innerHTML = "경험을 지닌,";
+        }
+    }
+});
+
+function updateTransform() {
+    const backEnd = document.getElementById("back-end-container");
+    const developer = document.getElementById("developer-container");
+    if (!backEnd || !developer) return;
+    developer.style.transform = "translateY(20%)";
+    backEnd.style.transform = "translateY(-20%)";
+}
+
+async function loadContent() {
+    const contentContainer = document.querySelector('.profile-scroll-content');
+    if (!contentContainer) {
+        console.error('profile-scroll-content 요소를 찾을 수 없습니다.');
+        return;
+    }
+
+    try {
+        const [aboutmeResponse, interviewResponse, skillsResponse, portfolioResponse, portfolioDetailsResponse] = await Promise.all([
+            fetch('html/Aboutme.html').catch(err => { console.error('Aboutme.html 로드 실패:', err); throw err; }),
+            fetch('html/Interview.html').catch(err => { console.error('Interview.html 로드 실패:', err); throw err; }),
+            fetch('html/Skills.html').catch(err => { console.error('Skills.html 로드 실패:', err); throw err; }),
+            fetch('html/Portfolio.html').catch(err => { console.error('Portfolio.html 로드 실패:', err); throw err; }),
+            fetch('html/Portfolio-Details.html').catch(err => { console.error('Portfolio-Details.html 로드 실패:', err); throw err; })
+        ]);
+
+        const aboutmeHTML = await aboutmeResponse.text();
+        const interviewHTML = await interviewResponse.text();
+        const skillsHTML = await skillsResponse.text();
+        const portfolioHTML = await portfolioResponse.text();
+        const portfolioDetailsHTML = await portfolioDetailsResponse.text();
+
+        contentContainer.innerHTML = aboutmeHTML + interviewHTML + skillsHTML + portfolioHTML + portfolioDetailsHTML;
+
+        document.body.style.overflow = '';
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.classList.remove('active');
+        });
+
+        setupScrollTitleChange();
+        setupPortfolioFilter();
+    } catch (error) {
+        console.error('콘텐츠 로드 실패:', error);
+        console.error('오류 상세:', error.message, error.stack);
+    }
+}
+
+function setupScrollTitleChange() {
+    const scrollContent = document.querySelector('.profile-scroll-content');
+    const titleElement = document.querySelector('.profile-title-fixed');
+
+    if (!scrollContent || !titleElement) return;
+
+    const interviewSection = document.querySelector('.interview-container');
+    const skillsSection = document.querySelector('#high-skill');
+    const portfolioSection = document.querySelector('.portfolio-section');
+
+    if (!interviewSection || !skillsSection) return;
+
+    scrollContent.addEventListener('scroll', function() {
+        const scrollTop = scrollContent.scrollTop;
+        const containerRect = scrollContent.getBoundingClientRect();
+
+        const interviewTop = interviewSection.getBoundingClientRect().top - containerRect.top + scrollTop;
+        const skillsTop = skillsSection.getBoundingClientRect().top - containerRect.top + scrollTop;
+        const portfolioTop = portfolioSection ? portfolioSection.getBoundingClientRect().top - containerRect.top + scrollTop : Infinity;
+
+        if (portfolioSection && scrollTop >= portfolioTop - 300) {
+            titleElement.textContent = 'Portfolio';
+        } else if (scrollTop >= skillsTop - 300) {
+            titleElement.textContent = 'Skills';
+        } else if (scrollTop >= interviewTop - 300) {
+            titleElement.textContent = 'Interview';
+        } else {
+            titleElement.textContent = 'Profile';
+        }
+    });
+}
+
+function setupPortfolioFilter() {
+    const options = document.querySelectorAll('.option');
+
+    options.forEach(option => {
+        option.addEventListener('click', function() {
+            options.forEach(opt => opt.classList.remove('selected'));
+            this.classList.add('selected');
+
+            const selectedValue = this.getAttribute('data-value');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            portfolioItems.forEach(item => {
+                if (selectedValue === 'all' || item.classList.contains(selectedValue)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+}
+
+function toggleAccordion(element) {
+    const parent = element.parentElement;
+    parent.classList.toggle("active");
+}
+
+function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        const fixedIcons = document.getElementById('fixed-icons');
+        if (fixedIcons) {
+            fixedIcons.style.display = 'none';
+        }
+    }
+}
+
+function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        const fixedIcons = document.getElementById('fixed-icons');
+        if (fixedIcons) {
+            fixedIcons.style.display = 'flex';
+        }
+    }
+}
+
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('modal-overlay')) {
+        const modal = e.target.closest('.modal');
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            const fixedIcons = document.getElementById('fixed-icons');
+            if (fixedIcons) {
+                fixedIcons.style.display = 'flex';
+            }
+        }
+    }
+});
