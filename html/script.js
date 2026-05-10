@@ -79,7 +79,7 @@ async function loadContent() {
         const portfolioHTML = await portfolioResponse.text();
         const portfolioDetailsHTML = await portfolioDetailsResponse.text();
 
-        contentContainer.innerHTML = aboutmeHTML + interviewHTML + skillsHTML + portfolioHTML + portfolioDetailsHTML;
+        contentContainer.innerHTML = skillsHTML + portfolioHTML + portfolioDetailsHTML + aboutmeHTML + interviewHTML;
 
         document.body.style.overflow = '';
 
@@ -104,6 +104,7 @@ function setupScrollTitleChange() {
     const interviewSection = document.querySelector('.interview-container');
     const skillsSection = document.querySelector('#high-skill');
     const portfolioSection = document.querySelector('.portfolio-section');
+    const aboutmeSection = document.querySelector('.education-container');
 
     if (!interviewSection || !skillsSection) return;
 
@@ -111,18 +112,19 @@ function setupScrollTitleChange() {
         const scrollTop = scrollContent.scrollTop;
         const containerRect = scrollContent.getBoundingClientRect();
 
-        const interviewTop = interviewSection.getBoundingClientRect().top - containerRect.top + scrollTop;
         const skillsTop = skillsSection.getBoundingClientRect().top - containerRect.top + scrollTop;
         const portfolioTop = portfolioSection ? portfolioSection.getBoundingClientRect().top - containerRect.top + scrollTop : Infinity;
+        const aboutmeTop = aboutmeSection ? aboutmeSection.getBoundingClientRect().top - containerRect.top + scrollTop : Infinity;
+        const interviewTop = interviewSection.getBoundingClientRect().top - containerRect.top + scrollTop;
 
-        if (portfolioSection && scrollTop >= portfolioTop - 300) {
-            titleElement.textContent = 'Portfolio';
-        } else if (scrollTop >= skillsTop - 300) {
-            titleElement.textContent = 'Skills';
-        } else if (scrollTop >= interviewTop - 300) {
+        if (scrollTop >= interviewTop - 300) {
             titleElement.textContent = 'Interview';
-        } else {
+        } else if (aboutmeSection && scrollTop >= aboutmeTop - 300) {
             titleElement.textContent = 'Profile';
+        } else if (portfolioSection && scrollTop >= portfolioTop - 300) {
+            titleElement.textContent = 'Portfolio';
+        } else {
+            titleElement.textContent = 'Skills';
         }
     });
 }
