@@ -1,4 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener('wheel', function(e) {
+        if (e.deltaY > 0 && window.scrollY < window.innerHeight) {
+            document.getElementById('profile-section').scrollIntoView({ behavior: 'smooth' });
+        } else if (e.deltaY < 0 && window.scrollY <= window.innerHeight) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }, { passive: true });
+
     document.body.style.overflow = '';
 
     document.querySelectorAll('.modal').forEach(modal => {
