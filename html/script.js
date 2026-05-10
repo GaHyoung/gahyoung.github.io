@@ -66,11 +66,11 @@ async function loadContent() {
 
     try {
         const [aboutmeResponse, interviewResponse, skillsResponse, portfolioResponse, portfolioDetailsResponse] = await Promise.all([
-            fetch('html/Aboutme.html').catch(err => { console.error('Aboutme.html 로드 실패:', err); throw err; }),
-            fetch('html/Interview.html').catch(err => { console.error('Interview.html 로드 실패:', err); throw err; }),
-            fetch('html/Skills.html').catch(err => { console.error('Skills.html 로드 실패:', err); throw err; }),
-            fetch('html/Portfolio.html').catch(err => { console.error('Portfolio.html 로드 실패:', err); throw err; }),
-            fetch('html/Portfolio-Details.html').catch(err => { console.error('Portfolio-Details.html 로드 실패:', err); throw err; })
+            fetch('html/about-me.html').catch(err => { console.error('about-me.html 로드 실패:', err); throw err; }),
+            fetch('html/interview.html').catch(err => { console.error('interview.html 로드 실패:', err); throw err; }),
+            fetch('html/skills.html').catch(err => { console.error('skills.html 로드 실패:', err); throw err; }),
+            fetch('html/portfolio.html').catch(err => { console.error('portfolio.html 로드 실패:', err); throw err; }),
+            fetch('html/portfolio-details.html').catch(err => { console.error('portfolio-details.html 로드 실패:', err); throw err; })
         ]);
 
         const aboutmeHTML = await aboutmeResponse.text();
