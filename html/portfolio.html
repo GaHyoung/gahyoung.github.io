@@ -1,17 +1,127 @@
-﻿<div class="portfolio-section">
+<div class="portfolio-section">
     <div class="selector-container">
         <div class="selector">
             <div class="option selected" data-value="all">All</div>
             <div class="option" data-value="option3">Company</div>
-            <div class="option" data-value="option1">NHN Academy</div>
             <div class="option" data-value="option2">Side(PlayLink)</div>
+            <div class="option" data-value="option1">NHN Academy</div>
         </div>
     </div>
 
     <div class="portfolio-accordion-list">
 
+        <!-- Company 그룹 레이블 -->
+        <div class="proj-group-label portfolio-item option3">
+            [아이디어 정보기술] EURECA (건설 원가 관리 솔루션)
+        </div>
+
+        <!-- EURECA 서비스 고도화 및 성능 개선 -->
+        <div class="proj-accordion-item portfolio-item option3" data-detail="eureca-upgrade">
+            <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
+                <div class="proj-accordion-thumb">
+                    <img src="html/assets/img/portfolio/eureca.png" alt="EURECA 고도화" />
+                </div>
+                <div class="proj-accordion-meta">
+                    <div class="proj-accordion-title">EURECA 서비스 고도화 및 성능 개선</div>
+                    <div class="proj-accordion-desc">서비스 개편에 따른 메인화면 개편 및 신규 기능 개발. <br>성능 저하 페이지의 쿼리 최적화, 오류 개선</div>
+                    <div class="proj-accordion-tags">
+                        <span class="tag">회사 프로젝트</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">MyBatis</span>
+                    </div>
+                </div>
+                <div class="proj-accordion-chevron">▼</div>
+            </div>
+            <div class="proj-accordion-body"></div>
+        </div>
+
+        <!-- 공사 채팅 서비스 개발 -->
+        <div class="proj-accordion-item portfolio-item option3" data-detail="chat-service">
+            <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
+                <div class="proj-accordion-thumb">
+                    <img src="html/assets/img/portfolio/eureca.png" alt="공사 채팅 서비스" />
+                </div>
+                <div class="proj-accordion-meta">
+                    <div class="proj-accordion-title">공사 채팅 서비스 개발</div>
+                    <div class="proj-accordion-desc">WebSocket(STOMP/SockJS) 기반 실시간 채팅 서비스 구현.<br>역방향 커서 페이지네이션으로 스크롤 시점에 구간 단위 조회, 초기 데이터 과다 로딩 방지</div>
+                    <div class="proj-accordion-tags">
+                        <span class="tag">회사 프로젝트</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">WebSocket</span>
+                        <span class="tag">STOMP</span>
+                    </div>
+                </div>
+                <div class="proj-accordion-chevron">▼</div>
+            </div>
+            <div class="proj-accordion-body"></div>
+        </div>
+
+        <!-- 공공 조달 시스템(PCCS) 폐쇄망 연계 -->
+        <div class="proj-accordion-item portfolio-item option3" data-detail="pccs">
+            <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
+                <div class="proj-accordion-thumb">
+                    <img src="html/assets/img/portfolio/eureca.png" alt="PCCS 폐쇄망 연계" />
+                </div>
+                <div class="proj-accordion-meta">
+                    <div class="proj-accordion-title">공공 조달 시스템(PCCS) 폐쇄망 연계</div>
+                    <div class="proj-accordion-desc">EURECA에서 생성한 C3Rx 파일을 공공 조달 시스템(PCCS)으로 전송하는 연계 기능 개발.<br>PCCS 폐쇄망으로 외부 포트 개방 불가 → 토큰 기반 역방향 Pull 구조 설계</div>
+                    <div class="proj-accordion-tags">
+                        <span class="tag">회사 프로젝트</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">@Async</span>
+                    </div>
+                </div>
+                <div class="proj-accordion-chevron">▼</div>
+            </div>
+            <div class="proj-accordion-body"></div>
+        </div>
+
+        <!-- C3Rx 파일 처리 기능 개발 -->
+        <div class="proj-accordion-item portfolio-item option3" data-detail="c3rx">
+            <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
+                <div class="proj-accordion-thumb">
+                    <img src="html/assets/img/portfolio/eureca.png" alt="C3Rx 파일 처리" />
+                </div>
+                <div class="proj-accordion-meta">
+                    <div class="proj-accordion-title">C3Rx 파일 처리 기능 개발</div>
+                    <div class="proj-accordion-desc">공사원가 내역서 표준 규격(C3Rx) 기반 데이터 검증 및 내역서 업로드·다운로드 기능 구현.<br>표준 XSD의 잦은 변경 → 내역서별 DB 컬럼 매핑 문서화 및 실시간 공유로 유지보수 기반 구축</div>
+                    <div class="proj-accordion-tags">
+                        <span class="tag">회사 프로젝트</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">C3Rx</span>
+                    </div>
+                </div>
+                <div class="proj-accordion-chevron">▼</div>
+            </div>
+            <div class="proj-accordion-body"></div>
+        </div>
+
+        <!-- PlayLink -->
+        <div class="proj-accordion-item portfolio-item option2" data-detail="playlink">
+            <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
+                <div class="proj-accordion-thumb">
+                    <img src="html/assets/img/portfolio/playlink.png" alt="PlayLink" />
+                </div>
+                <div class="proj-accordion-meta">
+                    <div class="proj-accordion-title">플레이링크 (PlayLink)</div>
+                    <div class="proj-accordion-desc">우리동네 운동 모임 서비스</div>
+                    <div class="proj-accordion-tags">
+                        <span class="tag">사이드 프로젝트</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">NestJS</span>
+                        <span class="tag">TypeScript</span>
+                    </div>
+                </div>
+                <div class="proj-accordion-chevron">▼</div>
+            </div>
+            <div class="proj-accordion-body"></div>
+        </div>
+
         <!-- SmartAcademy -->
-        <div class="proj-accordion-item portfolio-item option1">
+        <div class="proj-accordion-item portfolio-item option1" data-detail="smartacademy">
             <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
                 <div class="proj-accordion-thumb">
                     <img src="html/assets/img/portfolio/final.png" alt="SmartAcademy" />
@@ -28,164 +138,11 @@
                 </div>
                 <div class="proj-accordion-chevron">▼</div>
             </div>
-            <div class="proj-accordion-body">
-                <div class="proj-accordion-detail">
-
-                    <div class="portfolio-text">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">개발 인원</div>
-                            <div class="modal-content-detail">8명 (IoT 2 / AI 2 / BE 2 / FE 2)</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">제작 기간</div>
-                            <div class="modal-content-detail">2024.03.25 ~ 2024.06.05</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">My-Role</div>
-                            <div class="modal-content-detail">AI 에어컨 자동제어 모델 구현, RuleEngine 장치 입력·Parsing·배터리 확인 Rule, Gateway JWT 토큰 검증·권한 필터, Front 설정·회원관리 페이지</div>
-                        </div>
-                    </div>
-
-                    <div class="text-title">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Back-End</div>
-                            <div class="modal-content-detail">Java, Spring Boot, Spring Cloud, JPA, JwtToken, RabbitMQ, MySQL, Redis</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">AI / Data</div>
-                            <div class="modal-content-detail">Python, Pandas, Scikit-learn, InfluxDB</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Front-End</div>
-                            <div class="modal-content-detail">HTML, CSS, JavaScript, Thymeleaf</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">DevOps</div>
-                            <div class="modal-content-detail">SonarQube, GitAction</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">GitHub</div>
-                            <div class="modal-content-detail"><a href="https://github.com/nhnacademy-aiot1-TXT" target="_blank" style="color: var(--color-text);">github.com/nhnacademy-aiot1-TXT →</a></div>
-                        </div>
-
-                        <div class="upper-accordion">
-                            <div class="accordion">
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 설명<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div class="section-title">프로젝트 산출물</div>
-                                        <table style="width:100%; border-collapse:collapse; margin:8px 0 16px; font-size:0.9em;">
-                                            <tr style="border-bottom:1px solid #e0e0e0;">
-                                                <td style="padding:8px 12px; font-weight:bold; width:130px; border-right:1px solid #e0e0e0;">GitHub</td>
-                                                <td style="padding:8px 12px;"><a href="https://github.com/nhnacademy-aiot1-TXT" target="_blank" style="color:#e0e0e0;">GitHub - nhnacademy-aiot1-TxT</a></td>
-                                            </tr>
-                                            <tr style="border-bottom:1px solid #e0e0e0;">
-                                                <td style="padding:8px 12px; font-weight:bold; border-right:1px solid #e0e0e0;">일정관리</td>
-                                                <td style="padding:8px 12px;"><a href="https://github.com/orgs/nhnacademy-aiot1-TXT/projects/1/views/1" target="_blank" style="color:#e0e0e0;">GitHub - Projects</a></td>
-                                            </tr>
-                                            <tr style="border-bottom:1px solid #e0e0e0;">
-                                                <td style="padding:8px 12px; font-weight:bold; border-right:1px solid #e0e0e0;">ERD</td>
-                                                <td style="padding:8px 12px;"><a href="https://www.erdcloud.com/d/JKWnLZnQtqwDcvroH" target="_blank" style="color:#e0e0e0;">ERD-Cloud-TxT</a></td>
-                                            </tr>
-                                            <tr style="border-bottom:1px solid #e0e0e0;">
-                                                <td style="padding:8px 12px; font-weight:bold; border-right:1px solid #e0e0e0;">시연영상</td>
-                                                <td style="padding:8px 12px;"><a href="https://tropical-care-e78.notion.site/3e0aeb36e67940fab3e5f130f593b55d" target="_blank" style="color:#e0e0e0;">시연영상 보기</a></td>
-                                            </tr>
-                                            <tr>
-                                                <td style="padding:8px 12px; font-weight:bold; border-right:1px solid #e0e0e0;">도메인<br><span style="font-size:0.8em; font-weight:normal; color:#999;">24.08.23까지 운영</span></td>
-                                                <td style="padding:8px 12px;">contxt.co.kr <span style="color:#999; font-size:0.85em;">(만료)</span></td>
-                                            </tr>
-                                        </table>
-
-                                        <div class="section-title">목적</div>
-                                        <div class="bullet-item">• 실내 환경을 모니터링하고 사용자가 장치를 자동 및 수동으로 제어함으로서 쾌적한 환경을 유지하기 위한 서비스. 여러 장소에 설치된 다양한 장치를 하나의 플랫폼에서 관리할 수 있으며, 장치 제어 시 알림이 오게 하여 실시간으로 환경 변화를 감지할 수 있음.</div>
-
-                                        <div class="section-title">기능</div>
-                                        <div class="bullet-item">• 메인페이지에서 재실인원, 현재 날씨, 실시간+기간별 센서 정보를 확인 가능</div>
-                                        <div class="bullet-item">• 장치 제어 수동 모드 - 사용자가 장치를 직접 제어</div>
-                                        <div class="bullet-item">• 장치 제어 커스텀 모드 - 사용자의 설정 값을 기반으로 장치를 제어</div>
-                                        <div class="bullet-item">• 장치 제어 AI 모드 - AI 모델이 학습한 환경 데이터를 기반으로 장치 제어</div>
-                                        <div class="bullet-item">• 메신저 알림 - 장치 제어 시 + 특정 시간에 침입 감지 시</div>
-                                        <div class="bullet-item">• 장치 등록 - 규칙을 등록하여 제어할 장치를 등록 가능</div>
-                                        <div class="bullet-item">• 강의실별 장치 ON/OFF 규칙 값 확인 기능</div>
-                                        <div class="bullet-item">• 침입 감지 시간 설정 기능</div>
-                                        <div class="bullet-item">• 실시간 센서 데이터 그래프 시각화 및 센서 데이터 로그 조회</div>
-                                        <div class="bullet-item">• 회원 관리 - 회원 가입 승인, 탈퇴 회원 복구, 일반 회원 관리자 부여, 일반 회원 리스트 조회, 관리자 리스트 조회</div>
-                                        <div class="bullet-item">• 회원 개인 정보 수정 및 회원 탈퇴</div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">담당한 부분<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div class="sub-section-item">AI</div>
-                                        <div class="bullet-item">• 환경 정보에 따른 에어컨 패턴 데이터 전처리, 분석, 시각화</div>
-                                        <div class="bullet-item">• 에어컨 자동 ON/OFF AI 모델 구현</div>
-                                        <div class="bullet-item">• Object Storage 업로드 자동화</div>
-                                        <div class="bullet-item">• Stack : Python, Pandas, Numpy, Scikit-learn, InfluxDB, NHN Cloud Object Storage</div>
-                                        <div class="bullet-item">• <a href="https://github.com/nhnacademy-aiot1-TXT/TxT-AI-learning/blob/main/data_analysis.ipynb" target="_blank" style="color:#e0e0e0;">👉 데이터분석과정 및 결과 링크</a></div>
-                                        <img src="html/assets/img/portfolio/data-analysis.png" style="max-width:100%; margin-top:12px; margin-bottom:16px; display:block; border-radius:4px;" />
-
-                                        <div class="sub-section-item">RuleEngine</div>
-                                        <div class="bullet-item">• RuleEngine 서비스 중 장치 정보 입력 및 Parsing 구현</div>
-                                        <div class="bullet-item">• 장치 배터리 확인 Rule 구현</div>
-                                        <div class="bullet-item">• Stack : Java, Spring, Spring Boot, JavaScript, Redis, MQTT</div>
-
-                                        <div class="sub-section-item">Gateway</div>
-                                        <div class="bullet-item">• JWT 토큰 검증 필터 구현</div>
-                                        <div class="bullet-item">• 지정 path 필터링 제외 기능 구현</div>
-                                        <div class="bullet-item">• 권한 확인 필터 구현</div>
-                                        <div class="bullet-item">• Stack : Java, Spring Boot, Spring Cloud Gateway, Eureka, Jwt Token</div>
-
-                                        <div class="sub-section-item">Front</div>
-                                        <div class="bullet-item">• 설정 페이지 프론트</div>
-                                        <div class="bullet-item">• 회원 관리 페이지 프론트</div>
-                                        <div class="bullet-item">• Stack : HTML5/CSS3, JavaScript</div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">협업 관리 Tool<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div class="section-title">GitHub Hook / GitHub Projects - 칸반보드</div>
-                                        <img src="html/assets/img/portfolio/hook.png" style="max-width:100%; margin-top:8px; margin-bottom:8px; display:block; border-radius:4px;" />
-                                        <div class="bullet-item">• GitHub에 Push를 할 때마다 Dooray Messenger에 알림이 오게하여 팀원들의 코드 작업을 실시간으로 공유하고 코드를 리뷰할 수 있도록 하였습니다.</div>
-                                        <img src="html/assets/img/portfolio/kanban-board1.png" style="max-width:100%; margin-top:12px; margin-bottom:8px; display:block; border-radius:4px;" />
-                                        <img src="html/assets/img/portfolio/kanban-board2.png" style="max-width:100%; margin-top:8px; margin-bottom:8px; display:block; border-radius:4px;" />
-                                        <div class="bullet-item">• RoadMap과 칸반보드를 이용하여 팀원의 일정 진행상황을 쉽게 공유하고 일정을 맞출 수 있도록 하였습니다.</div>
-                                        <div class="bullet-item">• Daily Scrum을 통해 나온 회의의 결과를 함께 기록하여 회의 내용을 정확히 상기시키고, 모든 업무를 GitHub에서 한번에 관리할 수 있도록 하였습니다.</div>
-
-                                        <div class="section-title">요구사항 명세서</div>
-                                        <img src="html/assets/img/portfolio/specification.png" style="max-width:100%; margin-top:8px; margin-bottom:8px; display:block; border-radius:4px;" />
-                                        <div class="bullet-item">• 프로젝트 설계 당시 Google Sheet에 요구사항을 명세해두어 구현 정도를 확인하고 빠진 기능이 없도록 체크할 수 있게 하였습니다.</div>
-
-                                        <div class="section-title">WBS</div>
-                                        <img src="html/assets/img/portfolio/wbs.png" style="max-width:100%; margin-top:8px; margin-bottom:8px; display:block; border-radius:4px;" />
-                                        <div class="bullet-item">• Google Sheet를 사용하여 요구사항과 세부 요구사항을 정리하여 일정 진행 현황을 한눈에 볼 수 있도록 시각화 하였습니다.</div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 발표 PPT<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div style="position:relative; width:100%; padding-top:56.25%;">
-                                            <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vRKlGXqbLnRCYsqJrCmXeMdrnCWtygqMF0dCWSLWSuT-iZ5DMX071tDlTfSVYyKIlVhYb7AiksPEqE_/embed?start=false&loop=false&delayms=3000"
-                                                frameborder="0"
-                                                style="position:absolute; top:0; left:0; width:100%; height:100%;"
-                                                allowfullscreen="true"
-                                                mozallowfullscreen="true"
-                                                webkitallowfullscreen="true">
-                                            </iframe>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+            <div class="proj-accordion-body"></div>
         </div>
 
         <!-- Mini Project-Shopping Mall -->
-        <div class="proj-accordion-item portfolio-item option1">
+        <div class="proj-accordion-item portfolio-item option1" data-detail="shoppingmall">
             <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
                 <div class="proj-accordion-thumb">
                     <img src="html/assets/img/portfolio/final.png" alt="Shopping Mall" />
@@ -202,114 +159,11 @@
                 </div>
                 <div class="proj-accordion-chevron">▼</div>
             </div>
-            <div class="proj-accordion-body">
-                <div class="proj-accordion-detail">
-
-                    <div class="portfolio-text">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">개발 인원</div>
-                            <div class="modal-content-detail">3명</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">제작 기간</div>
-                            <div class="modal-content-detail">2024.03.04 ~ 2024.03.15</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">My-Role</div>
-                            <div class="modal-content-detail">상품/카테고리/주문 API 구현, 포인트 적립 및 결제 구현, 단위 테스트 작성</div>
-                        </div>
-                    </div>
-
-                    <div class="text-title">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Back-End</div>
-                            <div class="modal-content-detail">Java, Spring, Spring Boot, JPA, JwtToken, Spring Security, MySQL, Rediss</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">GitHub</div>
-                            <div class="modal-content-detail"><a href="https://github.com/shoppingmall-spring-cloud-team4" target="_blank" style="color: var(--color-text);">github.com/shoppingmall-spring-cloud-team4 →</a></div>
-                        </div>
-
-                        <div class="upper-accordion">
-                            <div class="accordion">
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 설명<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div class="section-title">목적</div>
-                                        <div class="bullet-item">• 쇼핑몰을 개발합니다. Servlet/JSP에서 진행했던 프로젝트를 조금 더 개선하여 SpringBoot 환경에서 구현합니다.</div>
-
-                                        <div class="section-title">인원</div>
-                                        <div class="bullet-item">• 남가형, 정준호, 양현성 (3인)</div>
-
-                                        <div class="section-title">기능</div>
-                                        <div class="sub-section-item">회원 관리</div>
-                                        <div class="bullet-item">• 회원가입 시 100만 포인트 지급.</div>
-                                        <div class="bullet-item">• 관리자(ROLE_ADMIN)와 일반 회원(ROLE_USER) 권한 구분.</div>
-                                        <div class="bullet-item">• 회원가입, 탈퇴, 주소 관리(등록, 수정, 삭제).</div>
-
-                                        <div class="sub-section-item">주문 및 결제</div>
-                                        <div class="bullet-item">• 사용자의 포인트로 결제.</div>
-                                        <div class="bullet-item">• 주문 금액의 10% 포인트 적립.</div>
-
-                                        <div class="sub-section-item">쇼핑 페이지</div>
-                                        <div class="bullet-item">• 카테고리별 상품 노출, 선택된 카테고리 없을 시 전체 상품 노출.</div>
-                                        <div class="bullet-item">• 모든 상품 리스트에 대해 페이징 처리.</div>
-
-                                        <div class="sub-section-item">마이페이지</div>
-                                        <div class="bullet-item">• 회원 정보 수정 (로그인한 회원만 접근 가능).</div>
-                                        <div class="bullet-item">• 주문 명세 조회, 포인트 사용내역 조회 (역순 페이징).</div>
-                                        <div class="bullet-item">• 주소 등록, 수정, 삭제.</div>
-
-                                        <div class="sub-section-item">관리자 페이지</div>
-                                        <div class="bullet-item">• 카테고리 CRUD, 상품 등록/수정/삭제(이미지 포함), 회원 리스트 및 상세 보기.</div>
-
-                                        <div class="sub-section-item">포인트 관리</div>
-                                        <div class="bullet-item">• 매일 첫 로그인 시 1만 포인트 적립.</div>
-                                        <div class="bullet-item">• 포인트 적립 및 사용 내역 기록.</div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">담당한 부분<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div class="section-title">상품/카테고리/주문 API</div>
-                                        <div class="bullet-item">• 상품, 카테고리, 주문 REST API 구현</div>
-
-                                        <div class="section-title">포인트 적립 및 결제</div>
-                                        <div class="bullet-item">• 포인트 결제 및 주문 금액 기반 포인트 적립 구현</div>
-                                        <div class="bullet-item">• 첫 로그인 포인트 적립 로직 구현</div>
-
-                                        <div class="section-title">단위 테스트</div>
-                                        <div class="bullet-item">• 상품/카테고리/주문 서비스 단위 테스트 작성</div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">문제점 & 해결 방법<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div class="section-title">문제점</div>
-                                        <div class="bullet-item">• 포인트 적립이 메인 스레드에서 동기로 처리되어, 포인트 서버 응답 지연 시 주문 결제까지 연결이 끊어지는 문제 발생.</div>
-                                        <div class="bullet-item">• 포인트 적립 실패 시에도 주문 결제는 정상 처리되어야 하므로, 독립된 Thread 내에서 비동기 처리가 필요.</div>
-
-                                        <div class="section-title">해결 방법</div>
-                                        <div class="bullet-item">• ExecutorService를 사용해 포인트 적립 로직을 별도 스레드에서 비동기 처리.</div>
-                                        <div class="bullet-item">• <code>Executors.newSingleThreadExecutor()</code>로 단일 스레드 풀을 생성하고, <code>executorService.submit()</code>으로 포인트 적립 작업을 제출.</div>
-                                        <div class="bullet-item">• 메인 스레드는 포인트 적립 결과를 기다리지 않고 주문 완료 응답을 즉시 반환. 포인트 실패 시 로그에만 기록.</div>
-
-                                        <div class="section-title">결과</div>
-                                        <div class="bullet-item">• ExecutorService 적용 후 포인트 적립 성공.</div>
-                                        <div class="bullet-item">• <code>Executors.newSingleThreadExecutor()</code>로 단일 스레드 풀을 생성해 작업을 순서대로 처리.</div>
-                                        <div class="bullet-item">• <code>executorService.submit()</code>에 람다로 <code>Runnable</code> 작업을 정의해 비동기 제출. 메인 스레드는 결과를 기다리지 않고 즉시 다음 처리로 이동. 에러 발생 시 로그에만 기록.</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+            <div class="proj-accordion-body"></div>
         </div>
 
         <!-- 미니 두레이 프로젝트 -->
-        <div class="proj-accordion-item portfolio-item option1">
+        <div class="proj-accordion-item portfolio-item option1" data-detail="minidooray">
             <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
                 <div class="proj-accordion-thumb">
                     <img src="html/assets/img/portfolio/final.png" alt="미니 두레이" />
@@ -327,428 +181,7 @@
                 </div>
                 <div class="proj-accordion-chevron">▼</div>
             </div>
-            <div class="proj-accordion-body">
-                <div class="proj-accordion-detail">
-
-                    <div class="portfolio-text">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">개발 인원</div>
-                            <div class="modal-content-detail">3명</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">제작 기간</div>
-                            <div class="modal-content-detail">2024.02.21 ~ 2024.02.25</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">My-Role</div>
-                            <div class="modal-content-detail">Task 파트 Service/Repository 구현, 통합·단위 테스트 작성, Gateway 파트 Dto/Controller/Adapter 구현</div>
-                        </div>
-                    </div>
-
-                    <div class="text-title">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Back-End</div>
-                            <div class="modal-content-detail">Java, Spring Boot, JPA, Thymeleaf, MySQL, Redis</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">GitHub</div>
-                            <div class="modal-content-detail"><a href="https://github.com/Mini-Dooray-Team4" target="_blank" style="color: var(--color-text);">github.com/Mini-Dooray-Team4 →</a></div>
-                        </div>
-
-                        <div class="upper-accordion">
-                            <div class="accordion">
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 설명<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div class="section-title">목적</div>
-                                        <div class="bullet-item">• Dooray의 프로젝트 업무를 관리할 수 있는 기능을 직접 개발해봄으로서 Spring Boot로 애플리케이션 개발 능력을 기르고, DB를 설계하고 해당 기능을 구현하기 위한 REST API에 대한 이해를 높일 수 있다. 또한 JUnit을 활용하여 Test코드를 작성하여 코드의 품질을 향상시킬 수 있다.</div>
-
-                                        <div class="section-title">인원</div>
-                                        <div class="bullet-item">• 남가형, 정준호, 양현성 (3인)</div>
-
-                                        <div class="section-title">기능</div>
-                                        <div class="sub-section-item">회원 관리</div>
-                                        <div class="bullet-item">• 사용자는 Project를 생성할 수 있으며, 생성 시 해당 사용자는 해당 Project의 관리자가 됨.</div>
-                                        <div class="bullet-item">• Project는 이름과 상태(활성, 휴면, 종료)를 가짐.</div>
-                                        <div class="bullet-item">• Project 관리자는 멤버를 등록 가능.</div>
-                                        <div class="bullet-item">• Project 멤버는 회원 관리에서 가입한 회원만 등록 가능.</div>
-                                        <div class="bullet-item">• Project 멤버는 자신이 속한 Project 목록만 확인 가능.</div>
-                                        <div class="bullet-item">• Project 멤버는 Task를 등록, 수정, 삭제할 수 있음.</div>
-
-                                        <div class="sub-section-item">Gateway</div>
-                                        <div class="bullet-item">• 모든 서비스 요청을 받아 프레젠테이션 기능 담당.</div>
-                                        <div class="bullet-item">• 데이터는 AccountApi, TaskApi를 RestTemplate으로 호출하여 수신.</div>
-                                        <div class="bullet-item">• AccountApi, TaskApi를 조합하여 화면 정보 제공.</div>
-                                        <div class="bullet-item">• 사용자 인증 담당, 인증 세션은 Redis로 관리.</div>
-                                        <div class="bullet-item">• 인증 데이터는 AccountApi를 통해 확인.</div>
-
-                                        <div class="sub-section-item">Account-API</div>
-                                        <div class="bullet-item">• 멤버의 정보 관리.</div>
-                                        <div class="bullet-item">• 인증 처리는 Gateway에서 담당.</div>
-                                        <div class="bullet-item">• REST API로 회원 정보 제공, 회원 상태(가입, 탈퇴, 휴면) 관리(CUD).</div>
-
-                                        <div class="sub-section-item">Task-API</div>
-                                        <div class="bullet-item">• 인증 처리는 Gateway에서 담당.</div>
-                                        <div class="bullet-item">• REST API로 Project, Task, Comment, Tag, MileStone 정보 관리.</div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">기술요구사항<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div class="bullet-item">• View 는 Thymeleaf 로 개발합니다.</div>
-                                        <div class="bullet-item">• Data Access Layer 는 MyBatis 또는 JPA 를 결정하여 사용합니다. 혼용하지 않습니다.</div>
-                                        <div class="bullet-item">• Spring Boot 를 사용합니다.</div>
-                                        <div class="bullet-item">• Test Code 는 작성해야 합니다. (Coverage 최대한 높게)</div>
-                                        <div class="bullet-item">　- @DataJpaTest, @WebMvcTest, @SpringBootTest 를 최대한 사용합니다.</div>
-                                        <img src="https://nhnent.dooray.com/plantuml/png/SoWkIImgoStCIybDBE3IKWX9BCxMTIp8vDBIKWWeoizAJIun1B8X4WYM4PAy4LpK6CJIKd3EpyrDpOFeW_ECK7Z6S3qcN0wfUIbm5m00" style="max-width:100%; margin-top:12px; display:block;" />
-                                        <img src="https://nhnent.dooray.com/plantuml/png/ymW92L3GLOXsJon9BK-iZEM2inHqK_BBytJj589SWqCCSOWR8OiNPQPdb80bN3o3kRZ05CZiODVWO4z_FrsmG2n80cYWRhHZSd9-QLw9Oq5cB5Z8I3Sw9B4u6ypdWZCLT7KLSYkB2tE0Ja3I0HSsuk9AIIn9J4eiJeMgKwZcgaKND08B0W00" style="max-width:100%; margin-top:8px; display:block;" />
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">담당한 부분<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div class="section-title">Task</div>
-                                        <div class="bullet-item">• 프로젝트 별 업무와 댓글 기능을 위한 Service, Repository 구현</div>
-                                        <div class="bullet-item">• 통합 테스트 작성</div>
-                                        <div class="bullet-item">　- @SpringBootTest: Spring Boot 애플리케이션 컨텍스트를 로드하여 통합 테스트를 수행</div>
-                                        <div class="bullet-item">　- @Transactional: 테스트가 끝난 후 DB 변경사항을 롤백하여 일관된 상태를 유지</div>
-                                        <div class="bullet-item">　- @AutoConfigureMockMvc: MockMvc를 자동으로 구성하여 컨트롤러 테스트에 사용</div>
-                                        <div class="bullet-item">　- @MockBean: TaskRepository를 모의 객체로 만들어 테스트 중 실제 객체 대신 사용</div>
-                                        <div class="bullet-item">• 단위 테스트 작성</div>
-                                        <div class="bullet-item">　- @DataJpaTest: JPA 관련 컴포넌트(엔티티, 리포지토리)만을 로드하여 데이터 액세스 계층을 테스트</div>
-                                        <div class="bullet-item">　- @AutoConfigureTestDatabase(replace = NONE): 테스트 시 실제 DB를 사용하도록 설정</div>
-                                        <div class="bullet-item">　- @Transactional: 테스트 종료 후 자동 롤백으로 각 테스트가 독립적으로 실행됨</div>
-
-                                        <div class="section-title">Gateway</div>
-                                        <div class="bullet-item">• Task 서버와 통신하기 위한 Dto, Controller, 및 Adapter 기능 구현</div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">배운 내용<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content">
-                                        <div class="number-item">1. MSA 서버 간 역할 분리와 RestTemplate 통신 설계<br></div>
-                                        <div class="bullet-item">• Gateway가 AccountApi·TaskApi를 각각 RestTemplate으로 호출해 화면 데이터를 조합하는 구조를 구현하면서, 각 서버가 자신의 책임 범위만 담당하도록 인터페이스를 정의하는 방법을 익혔습니다.<br></div>
-                                        <div class="bullet-item">• 인증 처리는 Gateway에서 Redis로 집중 관리하고, AccountApi·TaskApi는 인증에 관여하지 않는 설계를 통해 MSA에서 횡단 관심사를 어디서 처리할지 명확히 구분하는 관점을 갖게 됐습니다.<br><br></div>
-
-                                        <div class="number-item">2. @SpringBootTest와 @DataJpaTest의 용도 구분<br></div>
-                                        <div class="bullet-item">• @SpringBootTest로 전체 애플리케이션 컨텍스트를 로드해 End-to-End 통합 테스트를 수행하고, @DataJpaTest로 JPA 계층만 격리해 빠른 단위 테스트를 병행하는 전략을 적용했습니다.<br></div>
-                                        <div class="bullet-item">• @AutoConfigureTestDatabase(replace = NONE) 설정으로 실제 DB를 사용함으로써, 테스트 환경과 운영 환경 간 DB 동작 차이를 줄이는 방법을 경험했습니다.<br><br></div>
-
-                                        <div class="number-item">3. @Transactional을 활용한 테스트 격리<br></div>
-                                        <div class="bullet-item">• 각 테스트 메서드에 @Transactional을 적용해 테스트 종료 후 DB 변경사항을 자동 롤백함으로써, 테스트 실행 순서에 무관하게 독립적인 결과를 보장하는 방법을 익혔습니다.<br></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- PlayLink -->
-        <div class="proj-accordion-item portfolio-item option2">
-            <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
-                <div class="proj-accordion-thumb">
-                    <img src="html/assets/img/portfolio/playlink.png" alt="PlayLink" />
-                </div>
-                <div class="proj-accordion-meta">
-                    <div class="proj-accordion-title">플레이링크 (PlayLink)</div>
-                    <div class="proj-accordion-desc">우리동네 운동 모임 서비스</div>
-                    <div class="proj-accordion-tags">
-                        <span class="tag">사이드 프로젝트</span>
-                        <span class="tag">Node.js</span>
-                        <span class="tag">NestJS</span>
-                        <span class="tag">TypeScript</span>
-                    </div>
-                </div>
-                <div class="proj-accordion-chevron">▼</div>
-            </div>
-            <div class="proj-accordion-body">
-                <div class="proj-accordion-detail">
-
-                    <div class="portfolio-text">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">개발 인원</div>
-                            <div class="modal-content-detail">5명 이상 (유동적)</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">참여 기간</div>
-                            <div class="modal-content-detail">2026.01 ~ 진행 중</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">My-Role</div>
-                            <div class="modal-content-detail">백엔드</div>
-                        </div>
-                    </div>
-
-                    <div class="text-title">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Back-End</div>
-                            <div class="modal-content-detail">Node.js, NestJS, TypeScript, Supabase, PostgreSQL, Redis</div>
-                        </div>
-
-                        <div class="upper-accordion">
-                            <div class="accordion">
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 설명<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">담당한 부분<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">개선 작업<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">트러블슈팅<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- Company 그룹 레이블 -->
-        <div class="proj-group-label portfolio-item option3">
-            [아이디어 정보기술] EURECA (건설 원가 관리 솔루션)
-        </div>
-
-        <!-- 1-1. EURECA 서비스 고도화 및 성능 개선 -->
-        <div class="proj-accordion-item portfolio-item option3">
-            <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
-                <div class="proj-accordion-thumb">
-                    <img src="html/assets/img/portfolio/eureca.png" alt="EURECA 고도화" />
-                </div>
-                <div class="proj-accordion-meta">
-                    <div class="proj-accordion-title">EURECA 서비스 고도화 및 성능 개선</div>
-                    <div class="proj-accordion-desc">서비스 개편에 따른 메인화면 개편 및 신규 기능 개발. <br>성능 저하 페이지의 쿼리 최적화, 오류 개선</div>
-                    <div class="proj-accordion-tags">
-                        <span class="tag">회사 프로젝트</span>
-                        <span class="tag">Java</span>
-                        <span class="tag">Spring Boot</span>
-                        <span class="tag">MyBatis</span>
-                    </div>
-                </div>
-                <div class="proj-accordion-chevron">▼</div>
-            </div>
-            <div class="proj-accordion-body">
-                <div class="proj-accordion-detail">
-                    <div class="portfolio-text">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">개발 인원</div>
-                            <div class="modal-content-detail">사내 개발팀</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">제작 기간</div>
-                            <div class="modal-content-detail">2026.01 ~ 진행 중</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">My-Role</div>
-                            <div class="modal-content-detail">서비스 개편에 따른 메인화면 개편 및 신규 기능 개발. <br>성능 저하 페이지의 쿼리 최적화, 오류 개선 / 물가지자료 18만 건 OOM 발생 → 페이지 단위 처리 + batch insert/flush/clear + ExecutorType.BATCH 적용 → 총 메모리 2,312MB → 320MB (86% 감소) / OOM 해결</div>
-                        </div>
-                    </div>
-                    <div class="text-title">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Back-End</div>
-                            <div class="modal-content-detail">Java, Spring Boot, MyBatis</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Front-End</div>
-                            <div class="modal-content-detail">JavaScript, JQuery, HTML, CSS</div>
-                        </div>
-                        <div class="upper-accordion">
-                            <div class="accordion">
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 설명<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">담당한 부분<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1-2. 공사 채팅 서비스 개발 -->
-        <div class="proj-accordion-item portfolio-item option3">
-            <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
-                <div class="proj-accordion-thumb">
-                    <img src="html/assets/img/portfolio/eureca.png" alt="공사 채팅 서비스" />
-                </div>
-                <div class="proj-accordion-meta">
-                    <div class="proj-accordion-title">공사 채팅 서비스 개발</div>
-                    <div class="proj-accordion-desc">WebSocket(STOMP/SockJS) 기반 실시간 채팅 서비스 구현.<br>역방향 커서 페이지네이션으로 스크롤 시점에 구간 단위 조회, 초기 데이터 과다 로딩 방지</div>
-                    <div class="proj-accordion-tags">
-                        <span class="tag">회사 프로젝트</span>
-                        <span class="tag">Java</span>
-                        <span class="tag">WebSocket</span>
-                        <span class="tag">STOMP</span>
-                    </div>
-                </div>
-                <div class="proj-accordion-chevron">▼</div>
-            </div>
-            <div class="proj-accordion-body">
-                <div class="proj-accordion-detail">
-                    <div class="portfolio-text">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">개발 인원</div>
-                            <div class="modal-content-detail">사내 개발팀</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">제작 기간</div>
-                            <div class="modal-content-detail">2025.12</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">My-Role</div>
-                            <div class="modal-content-detail">WebSocket(STOMP/SockJS) 기반 실시간 채팅 서비스 구현, 기존 게시판 방식의 협업 한계 해소 / 역방향 커서 페이지네이션으로 스크롤 시점에 구간 단위 조회, 초기 데이터 과다 로딩 방지</div>
-                        </div>
-                    </div>
-                    <div class="text-title">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Back-End</div>
-                            <div class="modal-content-detail">Java, Spring Boot, Spring WebSocket, STOMP, SockJS</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Front-End</div>
-                            <div class="modal-content-detail">JavaScript, JQuery</div>
-                        </div>
-                        <div class="upper-accordion">
-                            <div class="accordion">
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 설명<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">담당한 부분<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1-3. 공공 조달 시스템(PCCS) 폐쇄망 연계 -->
-        <div class="proj-accordion-item portfolio-item option3">
-            <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
-                <div class="proj-accordion-thumb">
-                    <img src="html/assets/img/portfolio/eureca.png" alt="PCCS 폐쇄망 연계" />
-                </div>
-                <div class="proj-accordion-meta">
-                    <div class="proj-accordion-title">공공 조달 시스템(PCCS) 폐쇄망 연계</div>
-                    <div class="proj-accordion-desc">EURECA에서 생성한 C3Rx 파일을 공공 조달 시스템(PCCS)으로 전송하는 연계 기능 개발.<br>PCCS 폐쇄망으로 외부 포트 개방 불가 → 토큰 기반 역방향 Pull 구조 설계</div>
-                    <div class="proj-accordion-tags">
-                        <span class="tag">회사 프로젝트</span>
-                        <span class="tag">Java</span>
-                        <span class="tag">Spring Boot</span>
-                        <span class="tag">@Async</span>
-                    </div>
-                </div>
-                <div class="proj-accordion-chevron">▼</div>
-            </div>
-            <div class="proj-accordion-body">
-                <div class="proj-accordion-detail">
-                    <div class="portfolio-text">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">개발 인원</div>
-                            <div class="modal-content-detail">사내 개발팀</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">제작 기간</div>
-                            <div class="modal-content-detail">2025.07 ~ 2025.09</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">My-Role</div>
-                            <div class="modal-content-detail">EURECA에서 생성한 C3Rx 파일을 공공 조달 시스템(PCCS)으로 전송하는 연계 기능 개발 / PCCS 폐쇄망으로 외부 포트 개방 불가 → 토큰 기반 역방향 Pull 구조 설계, 방화벽·공유 서버 변경 없이 시스템 간 파일 연계 구현 / @Async 비동기 전환 후 재접수 발생 가능성 → 단계별 처리 상태 관리로 누락 방지</div>
-                        </div>
-                    </div>
-                    <div class="text-title">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Back-End</div>
-                            <div class="modal-content-detail">Java, Spring Boot, Spring @Async, Spring Mail</div>
-                        </div>
-                        <div class="upper-accordion">
-                            <div class="accordion">
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 설명<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">담당한 부분<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1-4. C3Rx 파일 처리 기능 개발 -->
-        <div class="proj-accordion-item portfolio-item option3">
-            <div class="proj-accordion-header" onclick="toggleProjAccordion(this)">
-                <div class="proj-accordion-thumb">
-                    <img src="html/assets/img/portfolio/eureca.png" alt="C3Rx 파일 처리" />
-                </div>
-                <div class="proj-accordion-meta">
-                    <div class="proj-accordion-title">C3Rx 파일 처리 기능 개발</div>
-                    <div class="proj-accordion-desc">공사원가 내역서 표준 규격(C3Rx) 기반 데이터 검증 및 내역서 업로드·다운로드 기능 구현.<br>표준 XSD의 잦은 변경 → 내역서별 DB 컬럼 매핑 문서화 및 실시간 공유로 유지보수 기반 구축</div>
-                    <div class="proj-accordion-tags">
-                        <span class="tag">회사 프로젝트</span>
-                        <span class="tag">Java</span>
-                        <span class="tag">Spring Boot</span>
-                        <span class="tag">C3Rx</span>
-                    </div>
-                </div>
-                <div class="proj-accordion-chevron">▼</div>
-            </div>
-            <div class="proj-accordion-body">
-                <div class="proj-accordion-detail">
-                    <div class="portfolio-text">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">개발 인원</div>
-                            <div class="modal-content-detail">사내 개발팀</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">제작 기간</div>
-                            <div class="modal-content-detail">2024.10 ~ 2025.02</div>
-                        </div>
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">My-Role</div>
-                            <div class="modal-content-detail">공사원가 내역서 표준 규격(C3Rx) 기반 데이터 검증 및 내역서 업로드, 다운로드 기능 구현 / 표준 XSD의 잦은 변경으로 인한 개발 난이도 증가 → 내역서별 DB 컬럼 매핑 문서화 및 실시간 공유, 변경 영향 범위 즉시 파악 가능한 유지보수 기반 구축</div>
-                        </div>
-                    </div>
-                    <div class="text-title">
-                        <div class="modal-inner-text">
-                            <div class="modal-content-title">Back-End</div>
-                            <div class="modal-content-detail">Java, Spring Boot</div>
-                        </div>
-                        <div class="upper-accordion">
-                            <div class="accordion">
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 설명<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                                <div class="accordion-item">
-                                    <div class="accordion-header" onclick="toggleAccordion(this)">담당한 부분<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                                    <div class="accordion-content"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="proj-accordion-body"></div>
         </div>
 
     </div>

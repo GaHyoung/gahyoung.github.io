@@ -79,7 +79,20 @@ async function loadContent() {
         const portfolioHTML = await portfolioResponse.text();
         const portfolioDetailsHTML = await portfolioDetailsResponse.text();
 
-        contentContainer.innerHTML = skillsHTML + portfolioHTML + portfolioDetailsHTML + aboutmeHTML + interviewHTML;
+        // 상세 내용은 DOM에 직접 삽입하지 않고 파싱만 함
+        const detailsDoc = document.createElement('div');
+        detailsDoc.innerHTML = portfolioDetailsHTML;
+
+        contentContainer.innerHTML = skillsHTML + portfolioHTML + aboutmeHTML + interviewHTML;
+
+        // portfolio.html의 각 항목에 data-detail ID로 상세 내용 주입
+        document.querySelectorAll('.proj-accordion-item[data-detail]').forEach(item => {
+            const id = item.getAttribute('data-detail');
+            const detail = detailsDoc.querySelector('#detail-' + id);
+            if (detail) {
+                item.querySelector('.proj-accordion-body').innerHTML = detail.innerHTML;
+            }
+        });
 
         document.body.style.overflow = '';
 
