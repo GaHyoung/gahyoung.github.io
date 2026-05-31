@@ -53,6 +53,11 @@
     display: inline-block;
 }
 
+.skill-container .about-main {
+    font-size: 14px;
+    line-height: 20px;
+}
+
 .about-title {
     padding: 4px 8px;
     background: var(--color-surface);
@@ -93,10 +98,21 @@
 }
 
 .sub-main {
+    width: 100%;
     justify-content: flex-start;
     align-items: flex-start;
     gap: 8px;
-    display: inline-flex;
+    display: flex;
+}
+
+.sub-main .date-text {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.sub-main .sub-sub {
+    flex: 1;
+    min-width: 0;
 }
 
 .subtext {
@@ -117,7 +133,7 @@
     word-wrap: break-word;
 }
 
-.certificate {
+.item-title {
     flex: 1 1 0;
     text-align: left;
     color: var(--color-text);
@@ -127,8 +143,8 @@
     word-wrap: break-word;
 }
 
-/* Education */
-.education-container {
+/* 학력 */
+.academic-section {
     width: 100%;
     flex-direction: column;
     justify-content: flex-start;
@@ -146,7 +162,7 @@
     display: flex;
 }
 
-.gnu {
+.univ-block {
     margin-left: 0;
     flex: 1 1 0;
     flex-direction: column;
@@ -156,7 +172,7 @@
     display: flex;
 }
 
-.gnu-title {
+.univ-info {
     align-self: stretch;
     height: auto;
     flex-direction: column;
@@ -166,7 +182,7 @@
     display: flex;
 }
 
-.inline-flex-container {
+.major-row {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -181,14 +197,14 @@
     width: 100%;
 }
 
-.date-info {
+.univ-period {
     display: flex;
     flex-direction: column;
     gap: 8px;
     width: 100%;
 }
 
-.kgitbank-sub {
+.univ-ext-info {
     align-self: stretch;
     height: auto;
     flex-direction: column;
@@ -198,7 +214,7 @@
     display: flex;
 }
 
-.kgitbank {
+.univ-ext-block {
     justify-content: flex-start;
     gap: 12px;
     display: flex;
@@ -236,8 +252,9 @@
     display: flex;
 }
 
-/* Certificate */
-.certificate1 {
+/* Education & Certificate */
+.training-section,
+    .cert-section {
     width: 100%;
     margin-top: 30px;
     justify-content: flex-start;
@@ -247,7 +264,8 @@
     flex-direction: column;
 }
 
-.certificate-list {
+.training-list,
+    .cert-list {
     margin-left: 0;
     flex: 1 1 0;
     height: auto;
@@ -258,7 +276,8 @@
     flex-direction: column;
 }
 
-#certificateconatiner {
+#training-header,
+#cert-header {
     height: auto;
     justify-content: flex-start;
     align-items: flex-start;
@@ -266,13 +285,18 @@
     display: flex;
 }
 
-.certificate-text {
+.info-card {
     width: 100%;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
     gap: 8px;
-    display: inline-flex;
+    display: flex;
+}
+
+/* training 섹션 카드는 긴 텍스트를 위해 항상 full width */
+.training-list .info-card {
+    width: 100%;
 }
 
 .certificate-container {
@@ -285,7 +309,7 @@
     display: inline-flex;
 }
 
-.certificate-sub {
+.cert-name-row {
     width: 100%;
     justify-content: center;
     align-items: center;
@@ -398,7 +422,7 @@
     width: 100%;
     justify-content: flex-start;
     align-items: flex-start;
-    gap: 30px;
+    gap: 7px;
     display: flex;
     flex-direction: column;
     margin-top: 0;
@@ -583,6 +607,11 @@
         font-size: 20px;
         line-height: 28px;
     }
+
+    .skill-container .about-main {
+        font-size: 16px;
+        line-height: 22px;
+    }
     
     .button-text {
         font-size: 15px;
@@ -609,37 +638,37 @@
         line-height: 27px;
     }
     
-    .certificate {
+    .item-title {
         font-size: 20px;
         line-height: 28px;
     }
     
     /* Education */
-    .education-container {
-        gap: 50px;
+    .academic-section {
+        gap: 25px;
         margin-top: 50px;
     }
     
-    .gnu {
+    .univ-block {
         gap: 24px;
     }
     
-    .gnu-title {
+    .univ-info {
         gap: 14px;
     }
     
-    .inline-flex-container {
+    .major-row {
         gap: 20px;
     }
     
-    .kgitbank {
+    .univ-ext-block {
         gap: 20px;
     }
     
     /* Career / Training */
     .career,
     .training-container {
-        gap: 50px;
+        gap: 25px;
         margin-top: 40px;
     }
     
@@ -648,19 +677,21 @@
     }
     
     /* Certificate */
-    .certificate1 {
-        gap: 50px;
+    .training-section,
+    .cert-section {
+        gap: 25px;
         margin-top: 40px;
     }
     
-    .certificate-list {
+    .training-list,
+    .cert-list {
         gap: 24px;
     }
     
     /* Awards */
     .awardsamd,
     .ineter {
-        gap: 40px;
+        gap: 20px;
         margin-top: 40px;
     }
     
@@ -697,7 +728,7 @@
     
     /* Skills */
     #high-skill {
-        gap: 50px;
+        gap: 11px;
         margin-top: 0;
         margin-bottom: 50px;
     }
@@ -772,6 +803,11 @@
         font-size: 24px;
         line-height: 36px;
     }
+
+    .skill-container .about-main {
+        font-size: 18px;
+        line-height: 26px;
+    }
     
     .button-text {
         font-size: 16px;
@@ -798,14 +834,15 @@
         line-height: 30px;
     }
     
-    .certificate {
+    .item-title {
         font-size: 24px;
         line-height: 36px;
     }
     
     /* 섹션 헤더 컬럼 너비 통일 — 모든 섹션의 내용이 동일한 x 위치에서 시작 */
     #CareerContainer,
-    #certificateconatiner,
+    #training-header,
+    #cert-header,
     .eduandawards,
     #activity-header {
         flex: 0 0 260px;
@@ -813,33 +850,33 @@
     }
 
     /* Education */
-    .education-container {
+    .academic-section {
         flex-direction: row;
-        gap: 80px;
+        gap: 40px;
         margin-top: 80px;
     }
 
-    .gnu {
+    .univ-block {
         margin-left: 0;
         gap: 120px;
     }
     
-    .gnu-title {
+    .univ-info {
         height: auto;
         gap: 16px;
     }
     
-    .inline-flex-container {
+    .major-row {
         flex-direction: row;
         gap: 48px;
     }
     
     .majors,
-    .date-info {
+    .univ-period {
         width: auto;
     }
     
-    .kgitbank {
+    .univ-ext-block {
         flex-direction: row;
         gap: 48px;
     }
@@ -848,7 +885,7 @@
     .career,
     .training-container {
         flex-direction: row;
-        gap: 80px;
+        gap: 40px;
         margin-top: 100px;
     }
 
@@ -858,19 +895,21 @@
     }
     
     /* Certificate */
-    .certificate1 {
+    .training-section,
+    .cert-section {
         flex-direction: row;
-        gap: 80px;
+        gap: 40px;
         margin-top: 60px;
     }
 
-    .certificate-list {
+    .training-list,
+    .cert-list {
         margin-left: 0;
         height: auto;
         gap: 40px;
     }
     
-    .certificate-text {
+    .info-card {
         width: 300px;
     }
     
@@ -879,20 +918,20 @@
         margin-top: 40px;
     }
     
-    .certificate-sub {
+    .cert-name-row {
         width: 300px;
     }
     
     /* Awards */
     .awardsamd {
         flex-direction: row;
-        gap: 80px;
+        gap: 40px;
         margin-top: 60px;
     }
 
     .ineter {
         flex-direction: row;
-        gap: 80px;
+        gap: 40px;
         margin-top: 65px;
     }
 
@@ -937,7 +976,7 @@
     /* Skills */
     #high-skill {
         flex-direction: column;
-        gap: 80px;
+        gap: 18px;
         margin-top: 0;
         margin-bottom: 80px;
     }
@@ -1012,7 +1051,7 @@
 
 /* 특정 포인트 미세 조정 (기존 유지) */
 @media (min-width: 1441px) and (max-width: 1670px) {
-    .certificate-text, .certificate-container {
+    .info-card, .certificate-container {
         margin-top: 20px;
     }
 }
@@ -1020,18 +1059,19 @@
 @media (max-width: 1580px) {
     /* 헤더 고정 너비 해제 — column 레이아웃에서는 불필요 */
     #CareerContainer,
-    #certificateconatiner,
+    #training-header,
+    #cert-header,
     .eduandawards,
     #activity-header {
         flex: unset;
     }
 
-    .education-container {
+    .academic-section {
         flex-direction: column;
-        gap: 30px;
+        gap: 15px;
     }
 
-    .gnu {
+    .univ-block {
         margin-left: 0;
         gap: 24px;
     }
@@ -1039,7 +1079,7 @@
     .career,
     .training-container {
         flex-direction: column;
-        gap: 30px;
+        gap: 15px;
     }
 
     .career-list {
@@ -1047,12 +1087,14 @@
         gap: 24px;
     }
 
-    .certificate1 {
+    .training-section,
+    .cert-section {
         flex-direction: column;
-        gap: 30px;
+        gap: 15px;
     }
 
-    .certificate-list {
+    .training-list,
+    .cert-list {
         margin-left: 0;
         gap: 24px;
     }
@@ -1060,7 +1102,7 @@
     .awardsamd,
     .ineter {
         flex-direction: column;
-        gap: 25px;
+        gap: 13px;
     }
 
     .detail-awards {
@@ -1074,7 +1116,7 @@
 
     #high-skill {
         flex-direction: column;
-        gap: 40px;
+        gap: 9px;
     }
 
     .upper-skill-container {
@@ -1103,7 +1145,7 @@
 }
 
 @media (max-width: 1440px) {
-    .certificate-text, .certificate-container {
+    .info-card, .certificate-container {
         margin-top: 30px;
     }
 }
@@ -1113,7 +1155,8 @@
 @media (min-width: 1441px) and (max-width: 1920px) {
     /* 폰트 42px 기준으로 헤더 컬럼 너비 확장 */
     #CareerContainer,
-    #certificateconatiner,
+    #training-header,
+    #cert-header,
     .eduandawards,
     #activity-header {
         flex: 0 0 280px;
@@ -1137,6 +1180,11 @@
     .about-main {
         font-size: 25px;
         line-height: 37px;
+    }
+
+    .skill-container .about-main {
+        font-size: 19px;
+        line-height: 27px;
     }
     
     .button-text {
@@ -1164,36 +1212,36 @@
         line-height: 32px;
     }
     
-    .certificate {
+    .item-title {
         font-size: 25px;
         line-height: 37px;
     }
     
-    .education-container {
-        gap: 90px;
+    .academic-section {
+        gap: 45px;
         margin-top: 90px;
     }
     
-    .gnu {
+    .univ-block {
         gap: 45px;
     }
     
-    .gnu-title {
+    .univ-info {
         height: auto;
         gap: 18px;
     }
     
-    .inline-flex-container {
+    .major-row {
         gap: 55px;
     }
     
-    .kgitbank {
+    .univ-ext-block {
         gap: 55px;
     }
     
     .career,
     .training-container {
-        gap: 90px;
+        gap: 45px;
         margin-top: 70px;
     }
     
@@ -1201,30 +1249,32 @@
         gap: 45px;
     }
     
-    .certificate1 {
-        gap: 90px;
+    .training-section,
+    .cert-section {
+        gap: 45px;
         margin-top: 70px;
     }
     
-    .certificate-list {
+    .training-list,
+    .cert-list {
         gap: 45px;
     }
     
-    .certificate-text,
+    .info-card,
     .certificate-container {
         width: 325px;
     }
     
-    .certificate-sub {
+    .cert-name-row {
         width: 325px;
     }
     
     .awardsamd {
-        gap: 90px;
+        gap: 45px;
     }
 
     .ineter {
-        gap: 75px;
+        gap: 45px;
         margin-top: 90px;
     }
     
@@ -1263,7 +1313,7 @@
     }
     
     #high-skill {
-        gap: 90px;
+        gap: 20px;
         margin-top: 0;
         margin-bottom: 90px;
     }
@@ -1337,7 +1387,8 @@
 @media (min-width: 1921px) {
     /* 폰트 44px 기준으로 헤더 컬럼 너비 확장 */
     #CareerContainer,
-    #certificateconatiner,
+    #training-header,
+    #cert-header,
     .eduandawards,
     #activity-header {
         flex: 0 0 300px;
@@ -1361,6 +1412,11 @@
     .about-main {
         font-size: 26px;
         line-height: 38px;
+    }
+
+    .skill-container .about-main {
+        font-size: 20px;
+        line-height: 28px;
     }
     
     .button-text {
@@ -1388,37 +1444,37 @@
         line-height: 33px;
     }
     
-    .certificate {
+    .item-title {
         font-size: 26px;
         line-height: 38px;
     }
     
-    .education-container {
-        gap: 100px;
+    .academic-section {
+        gap: 50px;
         margin-top: 100px;
     }
     
-    .gnu {
+    .univ-block {
         margin-left: 0;
         gap: 50px;
     }
 
-    .gnu-title {
+    .univ-info {
         height: auto;
         gap: 20px;
     }
 
-    .inline-flex-container {
+    .major-row {
         gap: 60px;
     }
 
-    .kgitbank {
+    .univ-ext-block {
         gap: 60px;
     }
 
     .career,
     .training-container {
-        gap: 100px;
+        gap: 50px;
         margin-top: 80px;
     }
 
@@ -1427,31 +1483,33 @@
         gap: 50px;
     }
 
-    .certificate1 {
-        gap: 100px;
+    .training-section,
+    .cert-section {
+        gap: 50px;
         margin-top: 80px;
     }
 
-    .certificate-list {
+    .training-list,
+    .cert-list {
         margin-left: 0;
         gap: 50px;
     }
     
-    .certificate-text,
+    .info-card,
     .certificate-container {
         width: 350px;
     }
     
-    .certificate-sub {
+    .cert-name-row {
         width: 350px;
     }
     
     .awardsamd {
-        gap: 100px;
+        gap: 50px;
     }
 
     .ineter {
-        gap: 85px;
+        gap: 50px;
         margin-top: 100px;
     }
     
@@ -1491,7 +1549,7 @@
     }
     
     #high-skill {
-        gap: 100px;
+        gap: 22px;
         margin-top: 0;
         margin-bottom: 100px;
     }

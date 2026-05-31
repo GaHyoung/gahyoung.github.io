@@ -117,7 +117,7 @@ function setupScrollTitleChange() {
     const interviewSection = document.querySelector('.interview-container');
     const skillsSection = document.querySelector('#high-skill');
     const portfolioSection = document.querySelector('.portfolio-section');
-    const aboutmeSection = document.querySelector('.education-container');
+    const aboutmeSection = document.querySelector('.academic-section');
 
     if (!interviewSection || !skillsSection) return;
 
