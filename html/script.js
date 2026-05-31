@@ -1,12 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    window.addEventListener('wheel', function(e) {
-        if (e.deltaY > 0 && window.scrollY < window.innerHeight) {
-            document.getElementById('profile-section').scrollIntoView({ behavior: 'smooth' });
-        } else if (e.deltaY < 0 && window.scrollY <= window.innerHeight) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    }, { passive: true });
-
     document.body.style.overflow = '';
 
     document.querySelectorAll('.modal').forEach(modal => {
@@ -139,6 +131,7 @@ function setupScrollTitleChange() {
 
 function setupPortfolioFilter() {
     const options = document.querySelectorAll('.option');
+    if (!options.length) return;
 
     options.forEach(option => {
         option.addEventListener('click', function() {
@@ -147,6 +140,7 @@ function setupPortfolioFilter() {
 
             const selectedValue = this.getAttribute('data-value');
             const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const groupLabel = document.querySelector('.proj-group-label');
 
             portfolioItems.forEach(item => {
                 if (selectedValue === 'all' || item.classList.contains(selectedValue)) {
@@ -155,6 +149,10 @@ function setupPortfolioFilter() {
                     item.style.display = 'none';
                 }
             });
+
+            if (groupLabel) {
+                groupLabel.style.display = selectedValue === 'option3' ? 'block' : 'none';
+            }
         });
     });
 }
@@ -162,6 +160,11 @@ function setupPortfolioFilter() {
 function toggleAccordion(element) {
     const parent = element.parentElement;
     parent.classList.toggle("active");
+}
+
+function toggleProjAccordion(element) {
+    const item = element.parentElement;
+    item.classList.toggle('active');
 }
 
 function openModal(modalId) {

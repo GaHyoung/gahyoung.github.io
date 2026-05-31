@@ -62,8 +62,7 @@
     align-items: center;
     gap: 8px;
     display: flex;
-    position: relative;
-    top: 10px;
+    align-self: center;
 }
 
 .button-text {
@@ -142,7 +141,7 @@
 .eduandawards {
     height: auto;
     justify-content: flex-start;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
     display: flex;
 }
@@ -207,8 +206,9 @@
     align-items: flex-start;
 }
 
-/* Career */
-.career {
+/* Career / Training */
+.career,
+.training-container {
     width: 100%;
     margin-top: 30px;
     justify-content: flex-start;
@@ -224,13 +224,14 @@
     justify-content: flex-start;
     align-items: flex-start;
     gap: 20px;
-    display: block;
+    display: flex;
+    flex-direction: column;
 }
 
 #CareerContainer {
     height: auto;
     justify-content: flex-start;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
     display: flex;
 }
@@ -253,13 +254,14 @@
     justify-content: flex-start;
     align-items: flex-start;
     gap: 20px;
-    display: block;
+    display: flex;
+    flex-direction: column;
 }
 
 #certificateconatiner {
     height: auto;
     justify-content: flex-start;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
     display: flex;
 }
@@ -554,14 +556,6 @@
     display: inline-block;
 }
 
-.section-item-header {
-    color: var(--color-text);
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 32px;
-    word-wrap: break-word;
-}
-
 /* ========================================
    반응형 미디어 쿼리 (3단계)
    ======================================== */
@@ -642,8 +636,9 @@
         gap: 20px;
     }
     
-    /* Career */
-    .career {
+    /* Career / Training */
+    .career,
+    .training-container {
         gap: 50px;
         margin-top: 40px;
     }
@@ -808,20 +803,29 @@
         line-height: 36px;
     }
     
+    /* 섹션 헤더 컬럼 너비 통일 — 모든 섹션의 내용이 동일한 x 위치에서 시작 */
+    #CareerContainer,
+    #certificateconatiner,
+    .eduandawards,
+    #activity-header {
+        flex: 0 0 260px;
+        flex-shrink: 0;
+    }
+
     /* Education */
     .education-container {
         flex-direction: row;
         gap: 80px;
         margin-top: 80px;
     }
-    
+
     .gnu {
-        margin-left: 50px;
+        margin-left: 0;
         gap: 120px;
     }
     
     .gnu-title {
-        height: 120px;
+        height: auto;
         gap: 16px;
     }
     
@@ -840,15 +844,16 @@
         gap: 48px;
     }
     
-    /* Career */
-    .career {
+    /* Career / Training */
+    .career,
+    .training-container {
         flex-direction: row;
         gap: 80px;
         margin-top: 100px;
     }
-    
+
     .career-list {
-        margin-left: 110px;
+        margin-left: 0;
         gap: 40px;
     }
     
@@ -858,9 +863,9 @@
         gap: 80px;
         margin-top: 60px;
     }
-    
+
     .certificate-list {
-        margin-left: 40px;
+        margin-left: 0;
         height: auto;
         gap: 40px;
     }
@@ -884,15 +889,15 @@
         gap: 80px;
         margin-top: 60px;
     }
-    
+
     .ineter {
         flex-direction: row;
-        gap: 65px;
+        gap: 80px;
         margin-top: 65px;
     }
-    
+
     .detail-awards {
-        margin-left: 105px;
+        margin-left: 0;
         gap: 40px;
     }
     
@@ -1013,57 +1018,58 @@
 }
 
 @media (max-width: 1580px) {
-    .education-container {
-        flex-direction: column;
-        gap: 40px;
+    /* 헤더 고정 너비 해제 — column 레이아웃에서는 불필요 */
+    #CareerContainer,
+    #certificateconatiner,
+    .eduandawards,
+    #activity-header {
+        flex: unset;
     }
 
-    .awardsamd {
-        margin-top: 30px;
+    .education-container {
+        flex-direction: column;
+        gap: 30px;
     }
 
     .gnu {
         margin-left: 0;
-        margin-top: -50px;
         gap: 24px;
     }
-    
-    .career {
+
+    .career,
+    .training-container {
         flex-direction: column;
-        gap: 40px;
+        gap: 30px;
     }
-    
+
     .career-list {
         margin-left: 0;
-        margin-top: -100px;
         gap: 24px;
     }
-    
+
     .certificate1 {
         flex-direction: column;
-        gap: 40px;
+        gap: 30px;
     }
-    
+
     .certificate-list {
         margin-left: 0;
-        margin-top: -100px;
         gap: 24px;
     }
-    
+
     .awardsamd,
     .ineter {
         flex-direction: column;
         gap: 25px;
     }
-    
+
     .detail-awards {
         margin-left: 0;
-        margin-top: -80px;
         gap: 24px;
     }
 
     .wholeint {
-        margin-top: -60px;
+        margin-top: 0;
     }
 
     #high-skill {
@@ -1098,27 +1104,27 @@
 
 @media (max-width: 1440px) {
     .certificate-text, .certificate-container {
-        margin-top: 60px;
-    }
-
-    .detail-awards {
-        margin-top: -20px;
-    }
-
-    .wholeint {
-        margin-top: -10px;
+        margin-top: 30px;
     }
 }
 
 
 /* 대형 데스크톱 (1441px ~ 1920px) */
 @media (min-width: 1441px) and (max-width: 1920px) {
+    /* 폰트 42px 기준으로 헤더 컬럼 너비 확장 */
+    #CareerContainer,
+    #certificateconatiner,
+    .eduandawards,
+    #activity-header {
+        flex: 0 0 280px;
+    }
+
     .profile-scroll-content {
         padding: 45px;
         max-width: 1600px;
         margin: 0 auto;
     }
-    
+
     .wholeint {
         gap: 45px;
     }
@@ -1173,7 +1179,7 @@
     }
     
     .gnu-title {
-        height: 130px;
+        height: auto;
         gap: 18px;
     }
     
@@ -1185,7 +1191,8 @@
         gap: 55px;
     }
     
-    .career {
+    .career,
+    .training-container {
         gap: 90px;
         margin-top: 70px;
     }
@@ -1328,12 +1335,20 @@
 
 /* 초대형 데스크톱 (1921px 이상) */
 @media (min-width: 1921px) {
+    /* 폰트 44px 기준으로 헤더 컬럼 너비 확장 */
+    #CareerContainer,
+    #certificateconatiner,
+    .eduandawards,
+    #activity-header {
+        flex: 0 0 300px;
+    }
+
     .profile-scroll-content {
         padding: 50px;
         max-width: 1800px;
         margin: 0 auto;
     }
-    
+
     .wholeint {
         gap: 50px;
     }
@@ -1384,40 +1399,41 @@
     }
     
     .gnu {
-        margin-left: 60px;
+        margin-left: 0;
         gap: 50px;
     }
-    
+
     .gnu-title {
-        height: 140px;
+        height: auto;
         gap: 20px;
     }
-    
+
     .inline-flex-container {
         gap: 60px;
     }
-    
+
     .kgitbank {
         gap: 60px;
     }
-    
-    .career {
+
+    .career,
+    .training-container {
         gap: 100px;
         margin-top: 80px;
     }
-    
+
     .career-list {
-        margin-left: 130px;
+        margin-left: 0;
         gap: 50px;
     }
-    
+
     .certificate1 {
         gap: 100px;
         margin-top: 80px;
     }
-    
+
     .certificate-list {
-        margin-left: 50px;
+        margin-left: 0;
         gap: 50px;
     }
     
@@ -1440,16 +1456,16 @@
     }
     
     .detail-awards {
-        margin-left: 110px;
+        margin-left: 0;
         gap: 50px;
     }
-    
+
     #internationalActivity {
         font-size: 38px;
         line-height: 58px;
-        width: 280px;
+        width: auto;
     }
-    
+
     #activity-header {
         height: 120px;
     }

@@ -286,13 +286,13 @@
     
     .profile-layout {
         flex-direction: row;
-        gap: 20px;
+        gap: 24px;
         height: 100%;
         max-height: 100%;
     }
     
     .profile-left {
-        flex: 0 0 380px;
+        flex: 0 0 350px;
         width: auto;
         height: auto;
         min-height: auto;
@@ -378,7 +378,7 @@
     }
     
     .profile-left {
-        flex: 0 0 340px;
+        flex: 0 0 350px;
     }
     
     .profile-scroll-content {
@@ -427,7 +427,7 @@
     }
     
     .profile-layout {
-        gap: 90px;
+        gap: 32px;
     }
     
     .profile-title-fixed {
@@ -459,7 +459,7 @@
     }
     
     .profile-layout {
-        gap: 100px;
+        gap: 40px;
     }
     
     .profile-title-fixed {
@@ -487,7 +487,7 @@
     }
     
     .profile-layout {
-        gap: 104px;
+        gap: 48px;
     }
 }
 
@@ -504,7 +504,7 @@
     }
     
     .profile-layout {
-        gap: 200px;
+        gap: 48px;
         justify-content: flex-start;
     }
     
@@ -569,7 +569,7 @@
     }
     
     .profile-layout {
-        gap: 250px;
+        gap: 48px;
     }
     
     .profile-left {
@@ -613,7 +613,7 @@
     }
     
     .profile-layout {
-        gap: 300px;
+        gap: 48px;
     }
     
     .profile-left {
