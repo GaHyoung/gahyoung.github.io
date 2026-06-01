@@ -172,7 +172,6 @@
     color: var(--color-text);
     font-size: 28px;
     font-weight: 700;
-    margin-bottom: 20px;
     line-height: 1.2;
 }
 
@@ -259,7 +258,6 @@
 
     .about-title {
         font-size: 36px;
-        margin-bottom: 25px;
     }
 
     .about-text {
@@ -303,7 +301,7 @@
 
     .profile-title-fixed {
         font-size: 64px;
-        line-height: 64px;
+        line-height: 1.2;
         margin-bottom: 20px;
     }
 
@@ -317,12 +315,12 @@
 
     .profile-name-ko {
         font-size: 46px;
-        line-height: 46px;
+        line-height: 1.2;
     }
 
     .profile-name-en {
         font-size: 34px;
-        line-height: 34px;
+        line-height: 1.2;
     }
 
     .profile-info-item svg {
@@ -332,12 +330,12 @@
 
     .profile-info-text {
         font-size: 22px;
-        line-height: 22px;
+        line-height: 1.4;
     }
 
     .profile-updated {
         font-size: 22px;
-        line-height: 22px;
+        line-height: 1.4;
     }
 
     .profile-right {
@@ -358,7 +356,6 @@
 
     .about-title {
         font-size: 48px;
-        margin-bottom: 30px;
     }
 
     .about-text {
@@ -388,18 +385,18 @@
 
     .profile-title-fixed {
         font-size: clamp(54px, 5.2vw, 61px);
-        line-height: 1;
+        line-height: 1.2;
         margin-bottom: 50px;
     }
 
     .profile-name-ko {
         font-size: clamp(38px, 4vw, 43px);
-        line-height: 1;
+        line-height: 1.2;
     }
 
     .profile-name-en {
         font-size: clamp(29px, 3.4vw, 33px);
-        line-height: 1;
+        line-height: 1.2;
     }
 
     .profile-name-box {
@@ -517,20 +514,20 @@
 
     .profile-title-fixed {
         font-size: 80px;
-        line-height: 80px;
+        line-height: 1.2;
         margin-bottom: 80px;
         white-space: nowrap;
     }
 
     .profile-name-ko {
         font-size: 58px;
-        line-height: 58px;
+        line-height: 1.2;
         white-space: nowrap;
     }
 
     .profile-name-en {
         font-size: 43px;
-        line-height: 43px;
+        line-height: 1.2;
         white-space: nowrap;
     }
 
@@ -540,12 +537,12 @@
 
     .profile-info-text {
         font-size: 25px;
-        line-height: 25px;
+        line-height: 1.4;
     }
 
     .profile-updated {
         font-size: 25px;
-        line-height: 25px;
+        line-height: 1.4;
     }
 
     .profile-right {
@@ -581,23 +578,23 @@
 
     .profile-title-fixed {
         font-size: 96px;
-        line-height: 96px;
+        line-height: 1.2;
         margin-bottom: 100px;
     }
 
     .profile-name-ko {
         font-size: 69px;
-        line-height: 69px;
+        line-height: 1.2;
     }
 
     .profile-name-en {
         font-size: 52px;
-        line-height: 52px;
+        line-height: 1.2;
     }
 
     .profile-info-text, .profile-updated {
         font-size: 29px;
-        line-height: 29px;
+        line-height: 1.4;
     }
 }
 
@@ -625,23 +622,23 @@
 
     .profile-title-fixed {
         font-size: 120px;
-        line-height: 120px;
+        line-height: 1.2;
         margin-bottom: 120px;
     }
 
     .profile-name-ko {
         font-size: 86px;
-        line-height: 86px;
+        line-height: 1.2;
     }
 
     .profile-name-en {
         font-size: 65px;
-        line-height: 65px;
+        line-height: 1.2;
     }
 
     .profile-info-text, .profile-updated {
         font-size: 36px;
-        line-height: 36px;
+        line-height: 1.4;
     }
 }
 

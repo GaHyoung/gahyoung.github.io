@@ -106,7 +106,7 @@
     /* 프로필 레이아웃 - PC에서 가로 배치 */
     .profile-layout {
         flex-direction: row;
-        gap: clamp(80px, 8vw, 104px);
+        gap: clamp(40px, 4vw, 52px);
         align-items: flex-start;
     }
     

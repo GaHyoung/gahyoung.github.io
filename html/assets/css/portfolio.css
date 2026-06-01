@@ -26,7 +26,7 @@
     padding: 8px 16px;
     border-radius: 6px;
     color: var(--color-text);
-    font-size: 14px;
+    font-size: clamp(14px, 2.5vw, 18px);
     font-weight: 500;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -46,7 +46,7 @@
     background: var(--color-bg);
     border-radius: 6px;
     color: var(--color-text);
-    font-size: 13px;
+    font-size: clamp(13px, 2vw, 14px);
     font-weight: 500;
 }
 
@@ -56,7 +56,7 @@
     position: fixed;
     top: 0;
     left: 0;
-    padding: 1%;
+    padding: clamp(8px, 2vw, 20px);
     width: 100%;
     height: 100vh;
     z-index: 1000;
@@ -188,7 +188,7 @@
 .modal-p {
     margin-top: 24px;
     align-self: stretch;
-    text-align: center;
+    text-align: left;
     color: var(--color-text);
     font-size: 14px;
     font-weight: 500;
@@ -339,7 +339,7 @@
 .upper-exit {
     position: absolute;
     top: 12px;
-    right: -40px;
+    right: 12px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -400,11 +400,9 @@
 
     .option {
         padding: 11px 28px;
-        font-size: 17px;
     }
 
     .tag {
-        font-size: 14px;
         padding: 6px 11px;
     }
 
@@ -493,11 +491,9 @@
 
     .option {
         padding: 12px 32px;
-        font-size: 18px;
     }
 
     .tag {
-        font-size: 14px;
         padding: 6px 12px;
     }
 

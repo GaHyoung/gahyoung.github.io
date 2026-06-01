@@ -59,7 +59,7 @@
 }
 
 .about-title {
-    padding: 4px 8px;
+    padding: 2px 8px;
     background: var(--color-surface);
     border-radius: 8px;
     overflow: hidden;
@@ -144,7 +144,7 @@
 }
 
 /* 학력 */
-.academic-section {
+.education-section {
     width: 100%;
     flex-direction: column;
     justify-content: flex-start;
@@ -154,7 +154,7 @@
     margin-top: 40px;
 }
 
-.eduandawards {
+.sec-label {
     height: auto;
     justify-content: flex-start;
     align-items: flex-start;
@@ -162,7 +162,7 @@
     display: flex;
 }
 
-.univ-block {
+.edu-block {
     margin-left: 0;
     flex: 1 1 0;
     flex-direction: column;
@@ -172,7 +172,7 @@
     display: flex;
 }
 
-.univ-info {
+.edu-info {
     align-self: stretch;
     height: auto;
     flex-direction: column;
@@ -197,14 +197,14 @@
     width: 100%;
 }
 
-.univ-period {
+.edu-period {
     display: flex;
     flex-direction: column;
     gap: 8px;
     width: 100%;
 }
 
-.univ-ext-info {
+.edu-ext-info {
     align-self: stretch;
     height: auto;
     flex-direction: column;
@@ -214,7 +214,7 @@
     display: flex;
 }
 
-.univ-ext-block {
+.edu-ext-block {
     justify-content: flex-start;
     gap: 12px;
     display: flex;
@@ -244,15 +244,7 @@
     flex-direction: column;
 }
 
-#CareerContainer {
-    height: auto;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 8px;
-    display: flex;
-}
-
-/* Education & Certificate */
+/* Training & Certificate */
 .training-section,
     .cert-section {
     width: 100%;
@@ -274,15 +266,6 @@
     gap: 20px;
     display: flex;
     flex-direction: column;
-}
-
-#training-header,
-#cert-header {
-    height: auto;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 8px;
-    display: flex;
 }
 
 .info-card {
@@ -366,12 +349,8 @@
     word-wrap: break-word;
 }
 
-#activity-header {
-    height: auto;
-    justify-content: flex-start;
+.sec-label--wrap {
     align-items: center;
-    gap: 8px;
-    display: flex;
     flex-wrap: wrap;
 }
 
@@ -555,7 +534,7 @@
 }
 
 .skill-label {
-    font-size: 9px;
+    font-size: 12px;
     color: var(--color-text);
     font-weight: 600;
     text-align: center;
@@ -617,6 +596,10 @@
         font-size: 15px;
         line-height: 22px;
     }
+
+    .about-title {
+        padding: 3px 8px;
+    }
     
     .date-text {
         font-size: 18px;
@@ -644,16 +627,16 @@
     }
     
     /* Education */
-    .academic-section {
+    .education-section {
         gap: 25px;
         margin-top: 50px;
     }
     
-    .univ-block {
+    .edu-block {
         gap: 24px;
     }
     
-    .univ-info {
+    .edu-info {
         gap: 14px;
     }
     
@@ -661,7 +644,7 @@
         gap: 20px;
     }
     
-    .univ-ext-block {
+    .edu-ext-block {
         gap: 20px;
     }
     
@@ -840,28 +823,24 @@
     }
     
     /* 섹션 헤더 컬럼 너비 통일 — 모든 섹션의 내용이 동일한 x 위치에서 시작 */
-    #CareerContainer,
-    #training-header,
-    #cert-header,
-    .eduandawards,
-    #activity-header {
+    .sec-label {
         flex: 0 0 260px;
         flex-shrink: 0;
     }
 
     /* Education */
-    .academic-section {
+    .education-section {
         flex-direction: row;
         gap: 40px;
         margin-top: 80px;
     }
 
-    .univ-block {
+    .edu-block {
         margin-left: 0;
         gap: 120px;
     }
     
-    .univ-info {
+    .edu-info {
         height: auto;
         gap: 16px;
     }
@@ -872,11 +851,11 @@
     }
     
     .majors,
-    .univ-period {
+    .edu-period {
         width: auto;
     }
     
-    .univ-ext-block {
+    .edu-ext-block {
         flex-direction: row;
         gap: 48px;
     }
@@ -886,7 +865,7 @@
     .training-container {
         flex-direction: row;
         gap: 40px;
-        margin-top: 100px;
+        margin-top: 80px;
     }
 
     .career-list {
@@ -899,7 +878,7 @@
     .cert-section {
         flex-direction: row;
         gap: 40px;
-        margin-top: 60px;
+        margin-top: 80px;
     }
 
     .training-list,
@@ -926,13 +905,13 @@
     .awardsamd {
         flex-direction: row;
         gap: 40px;
-        margin-top: 60px;
+        margin-top: 80px;
     }
 
     .ineter {
         flex-direction: row;
         gap: 40px;
-        margin-top: 65px;
+        margin-top: 80px;
     }
 
     .detail-awards {
@@ -947,7 +926,7 @@
         width: 240px;
     }
     
-    #activity-header {
+    .sec-label--wrap {
         height: 104px;
         flex-wrap: nowrap;
     }
@@ -1049,29 +1028,18 @@
     }
 }
 
-/* 특정 포인트 미세 조정 (기존 유지) */
-@media (min-width: 1441px) and (max-width: 1670px) {
-    .info-card, .certificate-container {
-        margin-top: 20px;
-    }
-}
-
 @media (max-width: 1580px) {
     /* 헤더 고정 너비 해제 — column 레이아웃에서는 불필요 */
-    #CareerContainer,
-    #training-header,
-    #cert-header,
-    .eduandawards,
-    #activity-header {
+    .sec-label {
         flex: unset;
     }
 
-    .academic-section {
+    .education-section {
         flex-direction: column;
         gap: 15px;
     }
 
-    .univ-block {
+    .edu-block {
         margin-left: 0;
         gap: 24px;
     }
@@ -1144,21 +1112,10 @@
     }
 }
 
-@media (max-width: 1440px) {
-    .info-card, .certificate-container {
-        margin-top: 30px;
-    }
-}
-
-
 /* 대형 데스크톱 (1441px ~ 1920px) */
 @media (min-width: 1441px) and (max-width: 1920px) {
     /* 폰트 42px 기준으로 헤더 컬럼 너비 확장 */
-    #CareerContainer,
-    #training-header,
-    #cert-header,
-    .eduandawards,
-    #activity-header {
+    .sec-label {
         flex: 0 0 280px;
     }
 
@@ -1217,16 +1174,16 @@
         line-height: 37px;
     }
     
-    .academic-section {
+    .education-section {
         gap: 45px;
         margin-top: 90px;
     }
     
-    .univ-block {
+    .edu-block {
         gap: 45px;
     }
     
-    .univ-info {
+    .edu-info {
         height: auto;
         gap: 18px;
     }
@@ -1235,14 +1192,14 @@
         gap: 55px;
     }
     
-    .univ-ext-block {
+    .edu-ext-block {
         gap: 55px;
     }
     
     .career,
     .training-container {
         gap: 45px;
-        margin-top: 70px;
+        margin-top: 90px;
     }
     
     .career-list {
@@ -1252,7 +1209,7 @@
     .training-section,
     .cert-section {
         gap: 45px;
-        margin-top: 70px;
+        margin-top: 90px;
     }
     
     .training-list,
@@ -1288,7 +1245,7 @@
         width: 260px;
     }
     
-    #activity-header {
+    .sec-label--wrap {
         height: 110px;
     }
     
@@ -1386,11 +1343,7 @@
 /* 초대형 데스크톱 (1921px 이상) */
 @media (min-width: 1921px) {
     /* 폰트 44px 기준으로 헤더 컬럼 너비 확장 */
-    #CareerContainer,
-    #training-header,
-    #cert-header,
-    .eduandawards,
-    #activity-header {
+    .sec-label {
         flex: 0 0 300px;
     }
 
@@ -1449,17 +1402,17 @@
         line-height: 38px;
     }
     
-    .academic-section {
+    .education-section {
         gap: 50px;
         margin-top: 100px;
     }
     
-    .univ-block {
+    .edu-block {
         margin-left: 0;
         gap: 50px;
     }
 
-    .univ-info {
+    .edu-info {
         height: auto;
         gap: 20px;
     }
@@ -1468,14 +1421,14 @@
         gap: 60px;
     }
 
-    .univ-ext-block {
+    .edu-ext-block {
         gap: 60px;
     }
 
     .career,
     .training-container {
         gap: 50px;
-        margin-top: 80px;
+        margin-top: 100px;
     }
 
     .career-list {
@@ -1486,7 +1439,7 @@
     .training-section,
     .cert-section {
         gap: 50px;
-        margin-top: 80px;
+        margin-top: 100px;
     }
 
     .training-list,
@@ -1524,7 +1477,7 @@
         width: auto;
     }
 
-    #activity-header {
+    .sec-label--wrap {
         height: 120px;
     }
     
