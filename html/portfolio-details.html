@@ -345,11 +345,11 @@
         <div class="portfolio-text">
             <div class="modal-inner-text">
                 <div class="modal-content-title">개발 인원</div>
-                <div class="modal-content-detail">5명 이상 (유동적)</div>
+                <div class="modal-content-detail">5명 (총괄 1 / 디자인 1 / UI·UX 1 / FE 1 / BE 1)</div>
             </div>
             <div class="modal-inner-text">
                 <div class="modal-content-title">참여 기간</div>
-                <div class="modal-content-detail">2026.01 ~ 진행 중</div>
+                <div class="modal-content-detail">2026.02 ~ 진행 중</div>
             </div>
             <div class="modal-inner-text">
                 <div class="modal-content-title">My-Role</div>
@@ -359,25 +359,96 @@
         <div class="text-title">
             <div class="modal-inner-text">
                 <div class="modal-content-title">Back-End</div>
-                <div class="modal-content-detail">Node.js, NestJS, TypeScript, Supabase, PostgreSQL, Redis</div>
+                <div class="modal-content-detail">Node.js, NestJS, TypeScript, Supabase, PostgreSQL, Redis, Swagger, Google Cloud</div>
+            </div>
+            <div class="modal-inner-text">
+                <div class="modal-content-title">다운로드</div>
+                <div class="modal-content-detail" style="display:flex; gap:8px; align-items:center;">
+                    <a href="https://apps.apple.com/kr/app/플레이링크/id6755058843" target="_blank">
+                        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" style="height:36px;" />
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.playlink.app" target="_blank">
+                        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/ko_badge_web_generic.png" style="height:52px;" />
+                    </a>
+                </div>
             </div>
             <div class="upper-accordion">
                 <div class="accordion">
                     <div class="accordion-item">
-                        <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 설명<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                        <div class="accordion-content"></div>
+                        <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 설명 및 참여 계기<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div style="display:flex; gap:8px; margin-bottom:12px;">
+                                <img src="html/assets/img/portfolio/playlink-store-img1.webp" style="width:28%; border-radius:8px;" />
+                                <img src="html/assets/img/portfolio/playlink-store-img2.webp" style="width:28%; border-radius:8px;" />
+                            </div>
+                            <div class="section-title">서비스 소개</div>
+                            <div class="bullet-item">• 함께 운동할 메이트 찾기부터 경기 직관 동행까지, 스포츠 활동 전반에서 함께할 사람을 연결하는 매칭 서비스.</div>
+                            <div class="bullet-item">• 매치를 직접 개설하거나 참가 신청을 통해 팀원을 모집하고, 참가자 간 실시간 채팅으로 장소·시간을 조율.</div>
+                            <div class="bullet-item">• iOS/Android 동시 출시.</div>
+                            <div class="section-title">참여 계기 및 온보딩</div>
+                            <div class="bullet-item">• 웹 개발 위주의 경험에서 벗어나 앱 서비스 개발을 직접 경험하고자 참여. 업무에서 JavaScript를 주로 사용해왔으나 TypeScript는 접해본 적 없어 실제 서비스를 통해 직접 익혀보고자 했으며, JavaScript 런타임인 Node.js 기반 개발도 함께 경험해보고자 함.</div>
+                            <div class="bullet-item">• 기존 코드를 빠르게 파악하기 위해 Express·NestJS로 분리되어 있던 백엔드 서버를 NestJS 단일 프레임워크로 이관하는 작업을 주도적으로 진행.</div>
+                            <div class="bullet-item">• 앱 개발 환경·빌드·배포 과정이 파편화되어 있어 새로 합류한 팀원이 파악하기 어려운 상황 → Notion에 개발 환경 설정 문서를 정리해 팀 협업 효율 개선.</div>
+                        </div>
                     </div>
                     <div class="accordion-item">
-                        <div class="accordion-header" onclick="toggleAccordion(this)">담당한 부분<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                        <div class="accordion-content"></div>
-                    </div>
-                    <div class="accordion-item">
-                        <div class="accordion-header" onclick="toggleAccordion(this)">개선 작업<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                        <div class="accordion-content"></div>
-                    </div>
-                    <div class="accordion-item">
-                        <div class="accordion-header" onclick="toggleAccordion(this)">트러블슈팅<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
-                        <div class="accordion-content"></div>
+                        <div class="accordion-header" onclick="toggleAccordion(this)">DB 구조 개선<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div class="bullet-item"><a href="https://app.diagrams.net/#G1C22HlYvwDWafTj9VL06ARBEKfoZDR8KV#%7B%22pageId%22%3A%22dMrZJ3bip8DxNquFE5sA%22%7D" target="_blank" style="color:#e0e0e0;">ERD Before & After 보기 →</a></div>
+                            <img src="html/assets/img/portfolio/playlink_drawio.png" style="max-width:100%; margin-top:8px; margin-bottom:12px; display:block; border-radius:4px;" />
+                            <div class="section-title">DB 스키마 개선 (v1 → v2)</div>
+                            <div class="sub-section-item">개선 배경</div>
+                            <div class="bullet-item">• MVP 출시 당시 빠른 개발을 위해 UNIQUE, CHECK, FK ON DELETE 등 무결성 제약 없이 설계된 상태.</div>
+                            <div class="bullet-item">• 중복 참가 방지·삭제 정리·상태값 검증 등 DB 책임 영역을 앱 코드가 대신 처리하는 구조.</div>
+                            <div class="bullet-item">• 사용되지 않는 테이블이 있어 스키마 정리가 필요한 상태.</div>
+                            <div class="sub-section-item">주요 문제</div>
+                            <div class="bullet-item">• 상태값 불명확: <code>state_code = 0</code>, <code>gender = 1</code> 등 의미 없는 정수 코드로만 저장.</div>
+                            <div class="bullet-item">• 매치-채팅 강결합: 채팅방이 매치에 강결합되어 매치 없이 채팅방을 만들 수 없는 구조. (1:1 DM 등 독립 채팅 불가)</div>
+                            <div class="bullet-item">• 중복 참가 가능: <code>match_participants</code>에 UNIQUE 제약 없어 같은 사용자가 동일 매치에 중복 INSERT 가능.</div>
+                            <div class="bullet-item">• 좀비 row 발생: FK ON DELETE 없어 매치 삭제 시 참가자·좋아요·채팅방을 앱에서 직접 순서대로 삭제해야 하며, 중간 실패 시 일부 row 잔존.</div>
+                            <div class="bullet-item">• 집계 컬럼 신뢰 불가: <code>member_count</code>, <code>like_count</code> 갱신 로직 없어 항상 0.</div>
+                            <div class="sub-section-item">이관 방식</div>
+<div class="bullet-item">• 운영 데이터 보호를 위해 기존 v1 테이블은 유지하고, v2 스키마를 별도 신설 후 SELECT INSERT로 이관.</div>
+                            <div class="bullet-item">• 이관 전 실제 데이터를 SQL로 점검해 UNIQUE 위반·코드값 이상 등을 사전에 검출하고 정리한 뒤 진행.</div>
+                            <div class="sub-section-item">개선 결과</div>
+                            <table style="width:100%; border-collapse:collapse; margin:8px 0 16px; font-size:0.9em;">
+                                <tr style="border-bottom:1px solid #444;">
+                                    <th style="padding:8px 12px; text-align:left; border-right:1px solid #444; color:#ccc;">항목</th>
+                                    <th style="padding:8px 12px; text-align:left; border-right:1px solid #444; color:#ccc;">개선 전</th>
+                                    <th style="padding:8px 12px; text-align:left; color:#ccc;">개선 후</th>
+                                </tr>
+                                <tr style="border-bottom:1px solid #444;">
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">상태값 표현</td>
+                                    <td style="padding:8px 12px; border-right:1px solid #444;"><code>state_code = 0</code>, <code>gender = 1</code></td>
+                                    <td style="padding:8px 12px;"><code>state = 'open'</code>, <code>gender = 'male'</code></td>
+                                </tr>
+                                <tr style="border-bottom:1px solid #444;">
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">매치-채팅 결합</td>
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">매치 없이 채팅방 생성 불가</td>
+                                    <td style="padding:8px 12px;">채팅 유형별(매치·DM·그룹)로 독립 운영 가능하도록 구조 분리</td>
+                                </tr>
+                                <tr style="border-bottom:1px solid #444;">
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">중복 참가·좋아요·차단</td>
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">앱 코드에서 직접 체크</td>
+                                    <td style="padding:8px 12px;">UNIQUE 제약으로 DB 수준 차단</td>
+                                </tr>
+                                <tr style="border-bottom:1px solid #444;">
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">매치 삭제 연관 데이터</td>
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">앱에서 수동 삭제, 중간 실패 시 불일치</td>
+                                    <td style="padding:8px 12px;">FK CASCADE로 자동 정리</td>
+                                </tr>
+                                <tr style="border-bottom:1px solid #444;">
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">잘못된 코드값</td>
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">아무 값이나 저장 가능</td>
+                                    <td style="padding:8px 12px;">CHECK 제약으로 범위 외 차단</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">참가자·좋아요 수</td>
+                                    <td style="padding:8px 12px; border-right:1px solid #444;">항상 0</td>
+                                    <td style="padding:8px 12px;">트리거로 자동 집계</td>
+                                </tr>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
