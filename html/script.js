@@ -83,7 +83,7 @@ async function loadContent() {
         const detailsDoc = document.createElement('div');
         detailsDoc.innerHTML = portfolioDetailsHTML;
 
-        contentContainer.innerHTML = skillsHTML + portfolioHTML + aboutmeHTML + interviewHTML;
+        contentContainer.innerHTML = skillsHTML + portfolioHTML + aboutmeHTML /* + interviewHTML */;
 
         // portfolio.html의 각 항목에 data-detail ID로 상세 내용 주입
         document.querySelectorAll('.proj-accordion-item[data-detail]').forEach(item => {
@@ -119,7 +119,7 @@ function setupScrollTitleChange() {
     const portfolioSection = document.querySelector('.portfolio-section');
     const aboutmeSection = document.querySelector('.education-section');
 
-    if (!interviewSection || !skillsSection) return;
+    if (!skillsSection) return;
 
     scrollContent.addEventListener('scroll', function() {
         const scrollTop = scrollContent.scrollTop;
@@ -128,11 +128,8 @@ function setupScrollTitleChange() {
         const skillsTop = skillsSection.getBoundingClientRect().top - containerRect.top + scrollTop;
         const portfolioTop = portfolioSection ? portfolioSection.getBoundingClientRect().top - containerRect.top + scrollTop : Infinity;
         const aboutmeTop = aboutmeSection ? aboutmeSection.getBoundingClientRect().top - containerRect.top + scrollTop : Infinity;
-        const interviewTop = interviewSection.getBoundingClientRect().top - containerRect.top + scrollTop;
 
-        if (scrollTop >= interviewTop - 300) {
-            titleElement.textContent = 'Interview';
-        } else if (aboutmeSection && scrollTop >= aboutmeTop - 300) {
+        if (aboutmeSection && scrollTop >= aboutmeTop - 300) {
             titleElement.textContent = 'Profile';
         } else if (portfolioSection && scrollTop >= portfolioTop - 300) {
             titleElement.textContent = 'Portfolio';

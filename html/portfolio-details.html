@@ -522,6 +522,81 @@
     </div>
 </div>
 
+<!-- ===================== AI Harness Architecture ===================== -->
+<div id="detail-ai-harness">
+    <div class="proj-accordion-detail">
+        <div class="portfolio-text">
+            <div class="modal-inner-text">
+                <div class="modal-content-title">개발 인원</div>
+                <div class="modal-content-detail">1인</div>
+            </div>
+            <div class="modal-inner-text">
+                <div class="modal-content-title">제작 기간</div>
+                <div class="modal-content-detail">2026.05</div>
+            </div>
+            <div class="modal-inner-text">
+                <div class="modal-content-title">My-Role</div>
+                <div class="modal-content-detail">EURECA 시스템 이관 작업에 AI 코딩 하네스를 구축·적용, 배정 2주 → 3일로 단축 / 이 과정을 문서화하여 전사 AI 코딩 표준 수립·배포</div>
+            </div>
+        </div>
+        <div class="text-title">
+            <div class="modal-inner-text">
+                <div class="modal-content-title">Back-End</div>
+                <div class="modal-content-detail">Java, Spring Boot</div>
+            </div>
+            <div class="modal-inner-text">
+                <div class="modal-content-title">Front-End</div>
+                <div class="modal-content-detail">Pebble Template, JavaScript, JQuery, HTML, CSS</div>
+            </div>
+            <div class="modal-inner-text">
+                <div class="modal-content-title">DB</div>
+                <div class="modal-content-detail">Oracle, PostgreSQL</div>
+            </div>
+            <div class="modal-inner-text">
+                <div class="modal-content-title">AI Tool</div>
+                <div class="modal-content-detail">Claude Code, Playwright MCP</div>
+            </div>
+            <div class="upper-accordion">
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">하네스 구축 및 이관 적용<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div class="section-title">배경</div>
+                            <div class="bullet-item">• EURECA(Oracle 기반)의 최신 메뉴·헤더·레이아웃 체계를 PCCS(PostgreSQL 기반)로 전체 이관하는 작업 배정</div>
+                            <div class="bullet-item">• 이기종 DBMS·권한 체계 차이·JS 의존성 충돌 등으로 단순 복사가 불가능</div>
+                            <div class="bullet-item">• 코드 구조를 크게 변경하지 않되 프로젝트 컨벤션을 지키도록 매번 확인·지시해야 하는 번거로움과 토큰 낭비 문제 → AI 코딩 에이전트를 활용하되, 에이전트가 두 코드베이스를 정확히 파악하도록 하네스를 먼저 구축하기로 결정</div>
+                            <div class="section-title">하네스 구축</div>
+                            <div class="bullet-item">• 하네스를 4기둥 구조로 설계: ① 문서화(컨텍스트) ② 아키텍처 제약 ③ 피드백 루프 ④ 생명주기 관리</div>
+                            <div class="bullet-item">• Phase 0 — 초기 골격: CLAUDE.md(운영 규칙·진입점)·AGENTS.md(업무 지침 60줄 이내)를 먼저 잡고, claude-docs/에 ARCHITECTURE·FRONTEND·UI_VALIDATION·SECURITY 등 주제별 문서 배치 — 한 번에 완성하지 않고 작업하며 점진적으로 확장</div>
+                            <div class="bullet-item">• Phase 1 — 코드 대조 교정: AI 초안의 추정을 실제 코드와 대조해 사실로 교정 (jQuery 버전 매핑, 레이아웃 카탈로그, 모듈 카탈로그 등 실태 기반 보강)</div>
+                            <div class="bullet-item">• 이관 대상 프로젝트 2개(EURECA·PCCS)에 동일 문서 체계를 대칭 구성 → 에이전트가 두 코드베이스를 동일한 좌표계로 비교·탐색 가능하게 세팅</div>
+                            <div class="bullet-item">• URL별 layout→header 매핑 매트릭스 작성 → 누락 레이아웃·헤더, DB·권한 체계 차이를 표 단위로 즉시 식별</div>
+                            <div class="bullet-item">• SSOT(단일 진실원천) 원칙 적용: 같은 내용을 두 곳에 적지 않고 상세는 한 곳, 나머지는 링크 / CLAUDE.md·AGENTS.md는 안정 문서로 두어 잦은 수정 방지, 디테일은 claude-docs/로 위임</div>
+                            <div class="bullet-item">• 의도적으로 보류: 레거시 대량 위반 부담으로 정적분석·CI/CD 자동화 미도입 → 피드백 루프는 ./gradlew check(컴파일 검증) + Playwright(UI 검증) 조합으로 구성</div>
+                            <div class="section-title">이관에 적용</div>
+                            <div class="bullet-item">• 매 변경 후 Playwright로 브라우저 렌더링·콘솔 에러·스크린샷 자동 검증하는 피드백 루프 구성 → 빌드 통과 후에도 발생하는 런타임 오류 즉시 감지·수정</div>
+                            <div class="section-title">결과</div>
+                            <div class="bullet-item">• 배정 2주 → 실제 3일 단축</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">전사 개발 표준 수립<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div class="section-title">배경</div>
+                            <div class="bullet-item">• 이관 작업 경험에서 "하네스 구조가 있을 때와 없을 때의 차이"가 명확히 검증됨</div>
+                            <div class="section-title">문서화 및 배포</div>
+                            <div class="bullet-item">• 구축 과정·결정 사항·4기둥 구조(문서화·아키텍처 제약·피드백 루프·생명주기)를 HARNESS_BUILD_GUIDE.md로 정리 → 전사 공유</div>
+                            <div class="bullet-item">• 실제 구축 파일(CLAUDE.md 규칙 셋, claude-docs/ 문서 체계, Playwright 검증 절차)도 함께 전사 표준 형태로 배포 → 다른 프로젝트에서 바로 이식 가능하도록 구성</div>
+                            <div class="section-title">결과</div>
+                            <div class="bullet-item">• 사내 다른 프로젝트에서 동일 하네스 구조 기반으로 AI 코딩 에이전트 활용 시작</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- ===================== 공사 채팅 서비스 ===================== -->
 <div id="detail-chat-service">
     <div class="proj-accordion-detail">
