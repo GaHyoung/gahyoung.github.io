@@ -773,7 +773,7 @@
 }
 
 .proj-accordion-item.active .proj-accordion-chevron {
-    transform: rotate(180deg);
+    transform: rotate(90deg);
 }
 
 .proj-accordion-body {
@@ -838,6 +838,10 @@
     flex-shrink: 0;
 }
 
+.portfolio-section .acc-icon-down {
+    transform: rotate(-90deg);
+}
+
 .portfolio-section .acc-icon-up {
     display: none;
 }
@@ -848,6 +852,7 @@
 
 .portfolio-section .accordion-item.active .acc-icon-up {
     display: block;
+    transform: rotate(180deg);
 }
 
 /* accordion-content */

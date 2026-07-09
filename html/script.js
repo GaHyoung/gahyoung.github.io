@@ -143,6 +143,16 @@ function setupPortfolioFilter() {
     const options = document.querySelectorAll('.option');
     if (!options.length) return;
 
+    // 초기 상태 설정
+    const selectedOption = document.querySelector('.option.selected');
+    if (selectedOption) {
+        const selectedValue = selectedOption.getAttribute('data-value');
+        const groupLabel = document.querySelector('.proj-group-label');
+        if (groupLabel) {
+            groupLabel.style.display = selectedValue === 'option3' ? 'block' : 'none';
+        }
+    }
+
     options.forEach(option => {
         option.addEventListener('click', function() {
             options.forEach(opt => opt.classList.remove('selected'));
