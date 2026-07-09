@@ -679,3 +679,138 @@
         </div>
     </div>
 </div>
+
+<!-- ===================== Notification System ===================== -->
+<div id="detail-notification-system">
+    <div class="proj-accordion-detail">
+        <div class="portfolio-text">
+            <div class="modal-inner-text">
+                <div class="modal-content-title">개발 인원</div>
+                <div class="modal-content-detail">1인</div>
+            </div>
+            <div class="modal-inner-text">
+                <div class="modal-content-title">제작 기간</div>
+                <div class="modal-content-detail">2025.06 ~ 현재</div>
+            </div>
+            <div class="modal-inner-text">
+                <div class="modal-content-title">My-Role</div>
+                <div class="modal-content-detail">파이프라인 전체 설계 및 구현, 성능 검증</div>
+            </div>
+        </div>
+        <div class="text-title">
+            <div class="modal-inner-text">
+                <div class="modal-content-title">Back-End</div>
+                <div class="modal-content-detail">Java 17, Spring Boot 3.5.14, Kafka, H2</div>
+            </div>
+            <div class="modal-inner-text">
+                <div class="modal-content-title">성능 검증</div>
+                <div class="modal-content-detail">k6, Grafana</div>
+            </div>
+            <div class="upper-accordion">
+                <div class="accordion">
+                    <div class="accordion-item active">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">프로젝트 개요<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div class="section-title">배경</div>
+                            <div class="bullet-item">• 타임딜 상품 주문 완료 알림이 평소보다 늦게 도착하는 경험을 계기로</div>
+                            <div class="bullet-item">• 트래픽이 몰리는 순간에 알림이 왜, 어떻게 늦어지는지 궁금해져 안정적인 발송 파이프라인을 직접 설계·구현</div>
+                            <div class="section-title">설계 발전 과정</div>
+                            <div class="bullet-item">• 1차 설계: Client → 알림 서버 → DB 저장(PENDING) → Kafka → Consumer → 발송 → DB 업데이트. 비동기 기반으로 빠른 응답은 확보했으나, 클라이언트 중복 요청과 Kafka 재전달(at-least-once)로 인한 중복 발송 문제가 남음</div>
+                            <div class="bullet-item">• 2차 설계: API 레벨(Idempotency-Key + DB UNIQUE)과 Consumer 레벨(조건부 UPDATE) 두 층으로 중복 문제를 각각 방어</div>
+                            <div class="bullet-item">• 3차 설계: 실제 외부 API를 연동하며 메시지 유실·외부 API 과부하·실패 원인 미분류·이력 추적 불가·높은 결합도·성능 미검증 등 새로운 한계 발견 → 구조(헥사고날 전환)와 기능(재시도 전략, 상태 확장, 발송 로그, 성능 검증) 양면에서 보완</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">헥사고날 아키텍처 전환<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div class="section-title">배경</div>
+                            <div class="bullet-item">• 알림 시스템은 여러 서비스에서 공통으로 쓰이고, 카카오톡·이메일·푸시 등 발송 채널이나 연동 스택이 서비스마다 달라질 가능성이 큰 영역</div>
+                            <div class="bullet-item">• 하지만 2차까지의 MVC 구조에서는 서비스가 JPA·Kafka 같은 구체 기술에 직접 의존하고 있어 채널이나 DB·MQ가 바뀔 때마다 비즈니스 로직까지 함께 손대야 해 유지보수 부담이 커질 구조</div>
+                            <div class="section-title">결정</div>
+                            <div class="bullet-item">• 포트-어댑터 구조로 전환해 의존성을 adapter → application → domain 단방향으로 강제</div>
+                            <div class="bullet-item">• 서비스는 구체 기술이 아닌 포트(인터페이스)에만 의존, 실제 구현은 어댑터가 맡아 런타임에 주입</div>
+                            <div class="section-title">효과</div>
+                            <div class="bullet-item">• 변경 격리: DB·MQ 교체나 채널 추가 시 해당 어댑터만 수정</div>
+                            <div class="bullet-item">• 테스트 용이성: Spring 컨텍스트 없이 포트 모킹만으로 단위 테스트 가능</div>
+                            <div class="bullet-item">• 관심사 분리: 멱등성 검증처럼 "HTTP 요청 받을 때만 필요한 로직"을 도메인 코드와 분리. 수정할 때 도메인 코드를 안 건드려도 됨 → 유지보수 범위가 명확해짐</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">Outbox 패턴으로 원자성 보장<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div class="section-title">고민</div>
+                            <div class="bullet-item">• DB save와 Kafka publish가 별개 동작이면 원자성 미보장</div>
+                            <div class="bullet-item">• save 성공 후 publish 실패 시 PENDING 고착으로 알림 영구 누락, publish 성공 후 커밋 실패 시 고아 메시지 발생</div>
+                            <div class="section-title">대안 비교</div>
+                            <div class="bullet-item">• 폴링 전용(@Scheduled): H2 호환되지만 발행 지연, 폴링 주기로 "즉시 발송" 요구사항 부적합</div>
+                            <div class="bullet-item">• CDC(Debezium): 거의 실시간이지만 binlog가 필요해 H2 환경에서 사용 불가</div>
+                            <div class="bullet-item">• 이벤트 + 폴링: 정상 시 즉시 발행, 이벤트 발행 실패 시에만 폴링이 안전망 역할</div>
+                            <div class="section-title">결정</div>
+                            <div class="bullet-item">• DB save + Outbox INSERT를 같은 트랜잭션으로 묶어 원자성 확보</div>
+                            <div class="bullet-item">• 정상 경로: 트랜잭션 커밋 후 @TransactionalEventListener(AFTER_COMMIT) + @Async로 즉시 Kafka 발행</div>
+                            <div class="bullet-item">• 안전망: @Scheduled(fixedDelay=5000)로 5초마다 생성 후 10초 이상 지난 미발행 레코드 재발행 — 정상 경로가 처리할 시간을 확보해 불필요한 중복 발행 최소화</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">3단 멱등성 방어<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div class="section-title">Consumer 레벨 (Kafka 재전달 중복)</div>
+                            <div class="bullet-item">• Kafka의 at-least-once 특성상 offset commit 전 재시작 시 같은 메시지 재전달</div>
+                            <div class="bullet-item">• 비관적 락(SELECT FOR UPDATE)은 느린 작업이 트랜잭션 안에 있으면 다른 컨슈머가 블로킹 대기, 낙관적 락(@Version)은 예외 기반 분기로 코드 복잡도 증가</div>
+                            <div class="bullet-item">• UPDATE ... WHERE status='PENDING' 조건부 UPDATE 채택 — 영향받은 row 수(1 또는 0)만으로 선점 여부 판단, 락 점유 시간이 UPDATE 한 줄 수준으로 짧음</div>
+                            <div class="section-title">API 레벨 (클라이언트 중복 요청)</div>
+                            <div class="bullet-item">• Idempotency-Key 헤더 + DB UNIQUE 제약으로 동일 요청 중복 처리 방지</div>
+                            <div class="bullet-item">• Request Body 재사용 문제 → RepeatableReadRequestWrapper 직접 구현으로 해결</div>
+                            <div class="section-title">외부 API 레벨</div>
+                            <div class="bullet-item">• UUID 기반 requestId를 외부 API 호출에 포함해 재시도 시에도 외부 시스템에서 동일 요청으로 식별</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">장애 복구 설계<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div class="section-title">재시도 전략</div>
+                            <div class="bullet-item">• 즉시 재시도·Kafka RetryableTopic 대신 스케줄러 + DB 기반 지수 백오프(1분 → 2분 → 4분) 채택</div>
+                            <div class="bullet-item">• 서버 재시작·배포 중에도 재시도 상태가 DB에 보존되고, SQL로 직접 운영 개입 가능한 점이 결정 요인</div>
+                            <div class="section-title">SENDING 고착 복구</div>
+                            <div class="bullet-item">• Consumer가 서버 다운 등으로 SENDING 상태에서 멈춘 알림을 sendingAt 타임아웃(10분) 기준으로 감지</div>
+                            <div class="bullet-item">• FAILED로 전환해 재시도 흐름에 합류시켜 발송 보장</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">조회 성능 최적화<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div class="section-title">설계 기준</div>
+                            <div class="bullet-item">• 알림을 "보낸 서비스"와 "받은 사용자"가 각각 다른 목적으로 조회한다는 점에서 출발</div>
+                            <div class="bullet-item">• 요청 서비스: Offset 페이징(서비스 단위 모니터링), 수신 사용자: Cursor 페이징으로 분리</div>
+                            <div class="section-title">인덱스 설계</div>
+                            <div class="bullet-item">• 복합 인덱스 (requester_id, created_at)로 알림 목록 조회 응답 96% 단축 (23ms → 1ms)</div>
+                            <div class="bullet-item">• EXPLAIN 실행계획으로 tableScan → INDEX SEEK 전환을 직접 확인, 컬럼 순서를 바꿔가며 최적 구성 검증</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">부하 테스트 & 성능 개선<img class="acc-icon acc-icon-down" src="html/assets/img/portfolio/chevron-down-white.svg" /><img class="acc-icon acc-icon-up" src="html/assets/img/portfolio/chevron-up-white.svg" /></div>
+                        <div class="accordion-content">
+                            <div class="section-title">측정 설계</div>
+                            <div class="bullet-item">• k6를 nGrinder와 비교해 선택 — JS 기반 시나리오로 버전관리·리뷰가 쉽고 threshold로 자동 판정 가능</div>
+                            <div class="bullet-item">• 접수 성능(k6 TPS/Latency)과 처리 성능(DB 조회 + Kafka lag)을 분리 측정 — "접수는 빠른데 처리가 밀린다"면 병목이 Consumer 쪽</div>
+                            <div class="bullet-item">• 중소형 이커머스(MAU 50만) 가정: 일상 5 TPS, 피크(점심·저녁 집중) 21 TPS로 목표 설정</div>
+                            <div class="section-title">병목 발견 및 1차 개선</div>
+                            <div class="bullet-item">• 피크(30 VU) 테스트에서 접수는 정상(P95 ~10ms)이지만 Consumer가 못 따라가 Kafka lag 누적</div>
+                            <div class="bullet-item">• thread dump로 단일 파티션·단일 컨슈머 스레드가 외부 API 응답(건당 평균 606ms)을 트랜잭션 안에서 기다리는 것이 원인</div>
+                            <div class="bullet-item">• Little의 법칙으로 필요 병렬도 산정 → 파티션/컨슈머 동시성 1 → 20, Hikari pool 10 → 30으로 증설, 처리 상한 ~1.65 → ~11 TPS(7~8배) 개선</div>
+                            <div class="section-title">2차 개선 — 기대치 미달 원인 규명</div>
+                            <div class="bullet-item">• DEAD 70건 대부분이 429(Too Many Requests) — "잠시 후 재시도" 응답을 즉시 영구 폐기하고 있었던 버그 발견</div>
+                            <div class="bullet-item">• 429만 분리해 재시도 대상으로 전환 → DEAD 70 → 3건으로 감소</div>
+                            <div class="bullet-item">• 파티션 키 미지정으로 20개 중 8개 파티션에만 메시지 편중 발견 → notificationId 파티션 키 지정으로 19/20 균등 분배, 피크(21 TPS) lag 0건 달성</div>
+                            <div class="section-title">결과</div>
+                            <div class="bullet-item">• 메시지 분배: 8/20 → 19/20 파티션</div>
+                            <div class="bullet-item">• 테스트 종료 후 남은 lag: 2,693건 → 0건</div>
+                            <div class="bullet-item">• 피크(21 TPS) 처리: 밀림 없이 실시간 처리, 접수 P95 13ms</div>
+                            <div class="bullet-item">• 배운 점: 파티션을 늘리는 것만으로는 부족하고, 메시지가 고르게 분배돼야 파티션 증설의 병렬 처리 효과가 실제로 나타남</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
