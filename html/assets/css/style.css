@@ -70,6 +70,7 @@ body {
     display: inline-flex;
     transition: transform 1s ease-out;
     z-index: 1;
+    scroll-snap-align: start;
 }
 
 #developer {
@@ -93,6 +94,7 @@ body {
     transition: transform 1s ease-out;
     z-index: 1;
     width: 100%;
+    scroll-snap-align: start;
 }
 
 #back-end {
@@ -118,6 +120,7 @@ body {
     position: absolute;
     top: 0;
     left: 0;
+    scroll-snap-align: start;
 }
 
 .first-title {
@@ -345,6 +348,7 @@ body {
     background-color: var(--color-bg);
     padding: 20px;
     box-sizing: border-box;
+    scroll-snap-align: start;
 }
 
 .profile-wrapper {
