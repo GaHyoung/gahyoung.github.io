@@ -214,3 +214,26 @@ document.addEventListener('click', function(e) {
         }
     }
 });
+
+// 메인 → Skills 슬라이드 기능
+let isScrolling = false;
+
+document.addEventListener('wheel', (e) => {
+    if (isScrolling) return;
+
+    const profileSection = document.getElementById('profile-section');
+    if (!profileSection) return;
+
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const delta = e.deltaY;
+
+    // 메인 페이지에서 아래로 스크롤 → Skills로 이동
+    if (scrollY < 100 && delta > 0) {
+        console.log('Moving to profile section');
+        e.preventDefault();
+        isScrolling = true;
+        const profileTop = profileSection.offsetTop;
+        window.scrollTo({ top: profileTop, behavior: 'smooth' });
+        setTimeout(() => { isScrolling = false; }, 1200);
+    }
+}, { passive: false });
