@@ -31,7 +31,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (upButton) {
         upButton.addEventListener('click', function(e) {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const scrollContent = document.querySelector('.profile-scroll-content');
+            const skillsSection = document.querySelector('#high-skill');
+
+            if (scrollContent && skillsSection) {
+                scrollContent.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         });
     }
 
@@ -102,6 +109,7 @@ async function loadContent() {
 
         setupScrollTitleChange();
         setupPortfolioFilter();
+        handleProjectLink();
     } catch (error) {
         console.error('콘텐츠 로드 실패:', error);
         console.error('오류 상세:', error.message, error.stack);
@@ -240,10 +248,47 @@ document.addEventListener('wheel', (e) => {
     // 메인 페이지에서 아래로 스크롤 → Skills로 이동
     if (scrollY < 100 && delta > 0) {
         console.log('Moving to profile section');
-        e.preventDefault();
         isScrolling = true;
         const profileTop = profileSection.offsetTop;
         window.scrollTo({ top: profileTop, behavior: 'smooth' });
         setTimeout(() => { isScrolling = false; }, 1200);
     }
-}, { passive: false });
+}, { passive: true });
+
+// URL 파라미터로 특정 프로젝트 열기
+function handleProjectLink() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectId = urlParams.get('project');
+
+    if (projectId) {
+        // 먼저 profile-section으로 이동 (메인 → 포트폴리오)
+        const profileSection = document.getElementById('profile-section');
+        if (profileSection) {
+            window.scrollTo({ top: profileSection.offsetTop, behavior: 'smooth' });
+        }
+
+        // 포트폴리오 섹션 로드 후 해당 항목으로 스크롤
+        setTimeout(() => {
+            const scrollContent = document.querySelector('.profile-scroll-content');
+            const targetItem = document.querySelector(`.proj-accordion-item[data-detail="${projectId}"]`);
+
+            if (targetItem && scrollContent) {
+                const portfolioSection = document.querySelector('.portfolio-section');
+                const itemPosition = targetItem.offsetTop;
+                const portfolioPosition = portfolioSection ? portfolioSection.offsetTop : 0;
+
+                scrollContent.scrollTo({ top: itemPosition - 200, behavior: 'smooth' });
+
+                // 아코디언 열기
+                setTimeout(() => {
+                    targetItem.classList.add('active');
+                }, 600);
+            } else {
+                console.log('Could not find targetItem or scrollContent');
+            }
+        }, 1500);
+    } else {
+        console.log('No project parameter in URL');
+    }
+}
+
